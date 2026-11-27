@@ -1,38 +1,48 @@
-# Pedidos WOE · v8.0.0 — Complemento de uso promedio diario
+# Pedidos WOE · versión 10.0.0
 
-Esta versión mantiene todas las funciones de la v7 y agrega en la parte superior de **Pedido WOE** el botón **↥ Cargar usos alternos**. Se puede utilizar antes o después de cargar los motores o el inventario. El Excel solo se lee en el navegador; no debes publicarlo en GitHub.
+Aplicación local de un solo archivo `index.html`, lista para publicarse en GitHub Pages. Mantiene el lector de inventarios PDF/XLS/XLSX, los tres motores, uso alterno, artículos recibidos, pedidos en tránsito, proveedores y exportación a Excel.
 
-## Cómo utilizar `Libro1.xlsx`
+## Novedades
 
-1. Carga primero el inventario (PDF o Excel) como de costumbre, o deja ese paso pendiente y carga el suplemento directamente.
-2. Haz clic en **↥ Cargar usos alternos** (encima del cuadro de indicadores, junto a los botones de exportación).
-3. Elige `Libro1.xlsx`. Debe tener las columnas **SAP**, **Producto** y **Promedio**. La columna **DIA** puede estar presente, pero **no se usa** para identificar el producto ni como fecha; el vínculo es exclusivamente por **SAP**.
-4. Sigue cargando los Motores 01, 02 y 03 según corresponda. Se recalculan automáticamente las propuestas de pedido.
-5. En **Tipo de uso**, los artículos que están utilizando el complemento aparecen como **Excel alterno**. Los demás conservan **Motor 02**, **Manual** o **Por capturar**.
+### 1. Traspasos de materiales · opcional
 
-**Orden de prioridad por artículo:**
+1. Carga primero **Inventario / Stock inicial** y comprueba **Fecha del stock inicial**.
+2. Abre **Traspasos entre almacenes**, verifica el almacén propio (por defecto `B016`) y carga `Traspasos_Materiales_B016.xlsm` o un `.xlsx` con las mismas columnas.
+3. El lector utiliza solamente la hoja `Datos`, con las columnas `Operacion`, `almacen_orig`, `almacen_dest`, `codigo`, `material`, `estado`, `cantidad`, `fecha` y `UMB`.
+4. **Solo estado Confirmado**. El reporte de ejemplo contiene **31 entradas y 4 salidas confirmadas** para B016. Las **3 salidas Enviado** se excluyen.
+5. Si B016 es **destino**, la cantidad convertida a piezas **se suma**; si B016 es **origen**, **se resta**. Se aplica únicamente cuando la fecha del movimiento es posterior a la fecha del conteo y no posterior a la fecha actual configurada.
+6. Un traspaso anterior o igual al conteo NO vuelve a sumarse, porque ya debería incluirse en el stock registrado. Cargar exactamente el mismo reporte dos veces reemplaza su copia anterior, no duplica los traspasos.
+7. Las unidades `PZA`, `UND` y equivalentes se aplican directamente. En `L`, `KG` o unidades de masa/volumen se busca el contenido por envase en el nombre del producto. Si falta la equivalencia, se deja pendiente de validación y no se suma o resta un número supuesto de piezas. Un resultado fraccionario se aplica **pero se marca para revisión** antes de utilizar el pedido final.
+8. La lista permite retirar renglones por separado, o borrar todos los traspasos sin eliminar los motores ni los demás archivos.
 
-1. **Consumo diario manual** guardado en Editar, incluso si es cero.
-2. **Motor 02** si su promedio estimado para el artículo es **mayor que cero**.
-3. **Excel alterno**, por código SAP, cuando el Motor 02 no esté asociado, esté vacío, tenga un promedio de cero o no proporcione un consumo utilizable.
-4. Si no hay consumo utilizable en ninguna fuente, queda pendiente de captura o validación.
+### 2. Editar haciendo doble clic
 
-El campo **Promedio** se interpreta como **piezas por día**. Si eliges trabajar un artículo en KG o L, se exige una conversión válida antes de tratar el pedido como definitivo. La variación global y el patrón semanal del Motor 01 se aplican **una sola vez** después de seleccionar el consumo base.
+En la **Propuesta de pedido**, haz doble clic sobre:
+- **Tipo de uso:** abre la edición del artículo para confirmar su vínculo con Motor 02 o capturar uso manual.
+- **Stock inicial:** edita la cantidad directamente en la celda, guarda con Enter o cancela con Esc.
+- **Recibidos / traspasos:** permite registrar una corrección fechada en piezas positivas o negativas para las recepciones; se conserva el registro original.
+- **En tránsito:** abre captura rápida para agregar una cantidad en piezas y su fecha prevista.
+- **Al recibir:** permite aplicar una corrección manual al saldo proyectado; no reemplaza el inventario físico y debe revisarse al actualizar los motores o el stock.
+- **Uso/día ajustado:** edita la **base diaria**, antes de la variación global, y recalcula la cifra mostrada.
 
-### Validaciones del archivo enviado
+No se permite la edición directa de **SAP, Artículo, Cobertura, Pedir, Estado o Revisión**. La última se sigue confirmando con el botón Revisar/Revisado.
 
-- Hoja: `Hoja3` · Encabezados: `DIA`, `SAP`, `Producto`, `Promedio`.
-- **156 códigos SAP únicos con promedio mayor que cero**, de los que **143** coinciden con los 253 SAP del inventario consolidado de muestra.
-- Los valores en blanco y cero del Excel alterno no sustituyen el consumo existente. Las filas sin SAP válido se omiten.
-- Se encontraron tres SAP repetidos con el **mismo** promedio; se consolidan en una sola entrada por código, **sin sumarlos**.
-- Si un archivo futuro contiene dos promedios diferentes para el mismo SAP, se excluye ese código del complemento para evitar elegir un valor arbitrariamente. Se indica en el resumen de carga.
+### 3. Filtros de familia
 
-El botón **Borrar solo uso alterno Excel**, al final de la página, elimina únicamente este complemento y recalcula los pedidos. **Borrar todos los usos por día** también elimina el complemento. **Borrar motores** lo conserva, porque es una fuente independiente de los motores. Los respaldos privados incluyen el suplemento si estaba cargado.
+La opción **Seleccionar todas las familias** marca todas. Se pueden desmarcar las que se desea excluir. Si se desmarcan todas, no aparece ningún artículo hasta volver a marcar una o seleccionar todas. Al cambiar de proveedor, se restablece el filtro de familias para mostrar sus artículos correspondientes.
 
-## Instalación GitHub Pages
+### 4. Días de seguridad decimales
 
-Sube el nuevo `index.html` a la raíz de tu repositorio, reemplazando el anterior. No publiques tus archivos Excel, datos de inventario ni respaldos privados. Recarga el sitio publicado con `Ctrl + F5` y realiza una prueba del pedido antes de utilizarlo para compras reales.
+Se usa un deslizador de **0 a 5 días**, en incrementos de 0.05. También se puede introducir directamente un valor numérico, como **0.50, 0.75, 1.20, 1.60 o 1.75**.
 
-## Qué no cambia
+La parte entera se calcula como días completos de demanda; la fracción se calcula como la parte proporcional del siguiente día. Por ejemplo, a **4.8 piezas por día**, **1.75 días** son **8.4 piezas de demanda de seguridad** antes del redondeo del pedido. Si se activa el patrón semanal del Motor 01, cada día se pondera con su factor correspondiente, incluida la fracción del último día.
 
-Se mantienen proveedor filtrado por SAP, stock inicial, ingresos recibidos, inventario en tránsito, calendario de entregas, factor de transacciones por día, días de seguridad, variación global, revisiones, exportación, borrados selectivos y el resto de reglas de la versión 7.
+## Principio del cálculo
+
+El inventario inicial es la fotografía a fecha del conteo. Para proyectar el saldo se descuenta el consumo por cada fecha posterior y se suman o restan recepciones, pedidos en tránsito aplicables y traspasos confirmados por fechas. El pedido cubre la demanda hasta la siguiente recepción más el stock de seguridad decimal, considerando mercancía en tránsito solo a partir de su entrega programada. Toda diferencia de unidades sin equivalencia se señala para validación.
+
+**Atención:** el control no puede inferir si un traspaso posterior al conteo quedó incorporado manualmente en otro ajuste del stock. Confirma que no se haya registrado dos veces. Las correcciones de stock proyectado y entradas recibidas conservan una traza manual, pero requieren revisión operativa antes de enviar un pedido real.
+
+## Publicación
+
+Sube únicamente `index.html` a la raíz del repositorio público de GitHub Pages. No publiques reportes de inventario, pedidos, motores, transferencias ni respaldos privados. El lector de Excel y las demás dependencias necesarias están embebidas en `index.html` para funcionar sin CDN. Conserva `JSZip-LICENSE.md` en el paquete de distribución.
