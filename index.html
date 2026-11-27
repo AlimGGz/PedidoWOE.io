@@ -224,7 +224,7 @@
 <section class="view hidden" id="view-tendencia"><div class="section-bar"><div><h2>Evolución del consumo</h2><p>Uso ideal diario del Motor 02. La tendencia de ventas aparece como contexto, no como consumo de inventario.</p></div></div><div class="trend-panel"><div class="trend-select"><label>Artículo a analizar</label><select id="trendItemSelect"></select></div><div class="trend-metrics"><div><span>Promedio 7 días</span><strong id="trendRecent">—</strong></div><div><span>Promedio anterior</span><strong id="trendPrevious">—</strong></div><div><span>Variación</span><strong id="trendChange">—</strong></div><div><span>Días con registros</span><strong id="trendDays">—</strong></div></div><div class="chart-area" id="chartArea"><div class="empty-chart">Selecciona un artículo con historial de uso.</div></div><div class="trend-notes" id="trendNotes"></div></div><div class="section-bar chart-section"><div><h2>Contexto de operación</h2><p>Transacciones y actividad del Motor 01, más referencias de venta del Motor 03.</p></div></div><div class="context-grid"><div class="context-box"><span>Transacciones · último día disponible</span><strong id="lastTransactions">—</strong><small id="lastTransactionsDay"></small></div><div class="context-box"><span>Venta neta · último día disponible</span><strong id="lastSales">—</strong><small>Motor 01 · fuente de contexto</small></div><div class="context-box"><span>Renglones de productos · Motor 03</span><strong id="posLines">—</strong><small>Registros consolidados por producto y día</small></div></div></section>
 <section class="view hidden" id="view-conciliacion"><div class="section-bar"><div><h2>Conciliación de catálogos</h2><p>SAP del inventario ≠ IDArticulo del Motor 02. Confirma enlaces antes de hacer un pedido definitivo.</p></div><button class="btn ghost" id="bulkConfirm">✓ Confirmar coincidencias seguras</button></div><div class="notice">Se pueden consultar sugerencias por similitud de nombre, pero **no se equiparan códigos diferentes**. Las unidades de uso que no se puedan convertir requieren captura manual.</div><div class="table-scroll"><table class="data-table"><thead><tr><th>INVENTARIO SAP</th><th>SUGERENCIA DE USO</th><th class="num">CONFIANZA</th><th>ESTADO</th><th>ACCIÓN</th></tr></thead><tbody id="reconcileBody"></tbody></table></div></section>
 <section class="settings-wrap reset-zone" id="resetZone"><div class="section-bar compact"><div><h2>Administración de datos</h2><p>Las acciones eliminan únicamente el conjunto seleccionado, previa confirmación. Descarga antes un respaldo privado si lo necesitas.</p></div></div><div class="reset-actions"><button class="btn ghost" id="clearMotors">Borrar motores 01 / 02 / 03</button><button class="btn ghost" id="clearInventory">Borrar todos los artículos de inventario</button><button class="btn ghost" id="clearTransit">Borrar todo el stock en tránsito</button><button class="btn ghost" id="clearReceived">Borrar entradas ya recibidas</button><button class="btn ghost" id="clearUses">Borrar todos los usos por día (motor, alterno y manual)</button><button class="btn ghost" id="clearSupplement">Borrar solo uso alterno Excel</button><button class="btn danger" id="resetAllBtn">↺ Reiniciar todo</button></div></section>
-<footer class="footer">Pedidos WOE · Planificación local · Revisa cantidades y múltiplos antes de realizar el pedido en el sistema oficial. <span class="version-mark">v9.0.0</span></footer>
+<footer class="footer">Pedidos WOE · Planificación local · Revisa cantidades y múltiplos antes de realizar el pedido en el sistema oficial. <span class="version-mark">v9.1.0</span></footer>
 </div>
 </main>
 </div>
@@ -793,31 +793,90 @@ root.WOEPdfInventory={parse,readSpans};
     if(u==='KG'&&kg)return kg;if(u==='L'&&l)return l;
    }return null;
  }
- async function parse(file){const a=readOle(await file.arrayBuffer()),wb=parseBIFF(a),sheet=wb.sheets.find(s=>/^(datos)$/i.test(s.name))||wb.sheets[0];if(!sheet)throw Error('No hay hojas para leer en este .xls.');
-   const lines=wb.readSheet(sheet),head=lines.find(x=>[...x.cells.values()].some(z=>/Cod\. Producto/i.test(String(z)))&&[...x.cells.values()].some(z=>/Inv\. Inicial/i.test(String(z))));
+ async function parse(file){
+   // ReporteInventario (BIFF8): un SAP puede aparecer varias veces para el MISMO
+   // almacén. Con frecuencia "Existencias" e "Inv. Final" son dos vistas espejo
+   // de una sola cantidad, nunca unidades adicionales que deban sumarse.
+   const a=readOle(await file.arrayBuffer()),wb=parseBIFF(a);
+   const sheet=wb.sheets.find(s=>/^datos$/i.test(s.name))||wb.sheets[0];
+   if(!sheet)throw Error('No hay hojas para leer en este .xls.');
+   const lines=wb.readSheet(sheet);
+   const head=lines.find(x=>[...x.cells.values()].some(z=>/Cod\. Producto/i.test(String(z)))&&[...x.cells.values()].some(z=>/Inv\. Inicial/i.test(String(z))));
    if(!head)throw Error('No se encontraron las columnas Cod. Producto e Inv. Inicial del reporte .xls.');
    const h=new Map([...head.cells].map(([col,val])=>[String(val).trim().toUpperCase(),col]));
    const col=(...names)=>{for(const n of names){for(const [key,c] of h)if(key===n.toUpperCase())return c;}return -1;};
-   const sapCol=col('COD. PRODUCTO'),nameCol=col('PRODUCTO','PRODUCTO DESCRIPCIÓN'),unitCol=col('UD'),famCol=col('FAMILIA'),qtyCol=col('INV. INICIAL'),dateCol=col('FECHA');
-   if([sapCol,nameCol,qtyCol,dateCol].includes(-1))throw Error('Faltan columnas SAP, descripción, Inv. Inicial o Fecha en el .xls.');
-   const out=[],dates=new Set(),seen=new Set(),warnings=[];
-   for(const row of lines){if(row.number<=head.number)continue;const get=c=>row.cells.get(c);
-    const sap=String(get(sapCol)||'').trim();if(!/^\d{5,8}$/.test(sap))continue;
-    if(seen.has(sap))throw Error('El .xls contiene el SAP repetido '+sap+'; evita consolidar sin revisar almacenes.');
-    seen.add(sap);const raw=Number(get(qtyCol));if(!Number.isFinite(raw)||raw<0)continue;
-    const name=String(get(nameCol)||'').trim(),unit=String(get(unitCol)||'PZA').toUpperCase().trim(),date=toDate(get(dateCol));if(date)dates.add(date);
-    let pieces=raw,bulk=null,importUnit='PZA',review=false,sourceUnit=unit;
-    if(['KG','L'].includes(unit)){const size=sizeUnit(name,unit);
+   const sapCol=col('COD. PRODUCTO'),nameCol=col('PRODUCTO','PRODUCTO DESCRIPCIÓN'),unitCol=col('UD'),famCol=col('FAMILIA');
+   const initialCol=col('INV. INICIAL'),finalCol=col('INV. FINAL'),existCol=col('EXISTENCIAS'),dateCol=col('FECHA');
+   const centerCol=col('CENTRO'),warehouseCol=col('ALMACÉN','ALMACEN');
+   if([sapCol,nameCol,dateCol].includes(-1)||[initialCol,finalCol,existCol].every(c=>c<0))
+     throw Error('Faltan SAP, descripción, fecha o columnas de existencias en el .xls.');
+   const get=(row,c)=>c<0?undefined:row.cells.get(c);
+   const numeric=x=>{if(x===null||x===undefined||x==='')return null;const n=Number(x);return Number.isFinite(n)?n:null;};
+   const positives=rows=>[...new Set(rows.map(x=>x).filter(v=>v!==null&&v>0).map(v=>Math.round(v*1e8)/1e8))];
+   const byWarehouse=new Map(),dates=new Set(),centers=new Set();let duplicateRows=0;
+   for(const row of lines){
+     if(row.number<=head.number)continue;
+     const sap=String(get(row,sapCol)??'').replace(/\.0$/,'').trim();
+     if(!/^\d{5,8}$/.test(sap))continue;
+     const name=String(get(row,nameCol)??'').trim();
+     if(!name)continue;
+     const date=toDate(get(row,dateCol));if(date)dates.add(date);
+     const center=String(get(row,centerCol)??'').trim()||'SIN CENTRO';
+     const warehouse=String(get(row,warehouseCol)??'').trim()||'SIN ALMACÉN';
+     centers.add(center);
+     const entry={sap,name,date,center,warehouse,unit:String(get(row,unitCol)??'PZA').toUpperCase().trim()||'PZA',
+       family:String(get(row,famCol)??'Sin familia'),initial:numeric(get(row,initialCol)),
+       final:numeric(get(row,finalCol)),exist:numeric(get(row,existCol))};
+     const key=[sap,center,warehouse,date].join('|');
+     if(!byWarehouse.has(key))byWarehouse.set(key,[]);
+     else duplicateRows++;
+     byWarehouse.get(key).push(entry);
+   }
+   if(!byWarehouse.size)throw Error('No hay artículos con SAP válido en la hoja Datos.');
+   if(dates.size>1)throw Error('El reporte contiene distintas fechas de stock; selecciona un archivo de una sola fecha.');
+   if(centers.size>1)throw Error('El reporte contiene varios centros: '+[...centers].join(', ')+'. Separa por centro para evitar mezclar tiendas.');
+   const consolidated=new Map(),warnings=[];let mirrorGroups=0,conflicts=0,warehouses=new Set();
+   for(const rows of byWarehouse.values()){
+     const first=rows[0],sap=first.sap;warehouses.add(first.warehouse);
+     if(rows.some(r=>r.name!==first.name||r.unit!==first.unit))
+       throw Error('El SAP '+sap+' tiene diferentes nombres o unidades en el mismo almacén. Revisar antes de importar.');
+     const finals=positives(rows.map(r=>r.final));
+     const exists=positives(rows.map(r=>r.exist));
+     const initials=positives(rows.map(r=>r.initial));
+     if(finals.length>1||exists.length>1)
+       throw Error('El SAP '+sap+' tiene cantidades diferentes dentro del mismo almacén '+first.warehouse+'; no se pueden consolidar automáticamente.');
+     // «Inv. Inicial» puede ser cero en TODOS los registros del reporte.
+     // Para stock actual usar primero «Inv. Final» y luego «Existencias»;
+     // ambas columnas pueden duplicar la MISMA cantidad en distintas filas.
+     const fin=finals[0]??null,ex=exists[0]??null,ini=initials[0]??null;
+     const conflict=fin!==null&&ex!==null&&Math.abs(fin-ex)>1e-7;
+     const raw=fin??ex??ini??0;
+     if(conflict){warnings.push(sap);conflicts++;}
+     if(rows.length>1&&!conflict)mirrorGroups++;
+     if(!consolidated.has(sap))consolidated.set(sap,{...first,raw:0,review:false});
+     const agg=consolidated.get(sap);
+     if(agg.name!==first.name||agg.unit!==first.unit)
+       throw Error('El SAP '+sap+' tiene nombre o unidad diferente entre almacenes.');
+     // Solo sumamos almacenes FÍSICAMENTE DISTINTOS, no filas espejo.
+     agg.raw+=raw;agg.review ||= conflict;
+   }
+   const out=[];
+   for(const item of consolidated.values()){
+     const {sap,name,unit,family}=item,raw=Math.round(item.raw*1e8)/1e8;
+     let pieces=raw,bulk=null,importUnit='PZA',review=item.review,sourceUnit=unit;
+     if(['KG','L'].includes(unit)){
+       const size=sizeUnit(name,unit);
        if(size){pieces=Math.round((raw/size)*1e6)/1e6;review=true;}
        else{pieces=0;bulk=raw;importUnit=unit;review=true;warnings.push(sap);}
-    }
-    out.push({SAP:sap,'PRODUCTO DESCRIPCION':name,'FAMILIA':String(get(famCol)||'Sin familia'),PIEZAS:pieces,'CANT. UNID.':bulk,UNIDAD:importUnit,'STOCK NEEDS REVIEW':review,'SOURCE STOCK UNIT':sourceUnit,'SOURCE STOCK VALUE':raw});
+     }
+     out.push({SAP:sap,'PRODUCTO DESCRIPCION':name,'FAMILIA':family,PIEZAS:pieces,
+       'CANT. UNID.':bulk,UNIDAD:importUnit,'STOCK NEEDS REVIEW':review,
+       'SOURCE STOCK UNIT':sourceUnit,'SOURCE STOCK VALUE':raw});
    }
-   if(!out.length)throw Error('No hay existencias con SAP válido en la hoja Datos.');
-   if(dates.size>1)throw Error('El .xls contiene fechas de stock diferentes; separa por fecha antes de cargar.');
-   return {rows:out,date:[...dates][0]||'',expected:out.length,format:'xls-legacy',unresolved:warnings.length};
+   return {rows:out,date:[...dates][0]||'',expected:out.length,format:'xls-legacy',
+     unresolved:new Set(warnings).size,duplicateRows,mirrorGroups,conflicts,
+     center:[...centers][0]||'',warehouses:[...warehouses].sort()};
  }
-
  // ComprasProveedor: la cantidad solicitada está en unidad de COMPRA, no en piezas.
  // No convertir dimensiones como 500GR o 2LT en cantidades: usar el pack explícito CJ/C/CHA.
  function inferPurchasePack(description,unit){
@@ -1543,9 +1602,9 @@ async function getXlsxInventoryDate(book, name){
 async function uploadInventory(file){
   // Inventarios son fotos completas del stock: cada nueva carga SUSTITUYE el anterior.
   // Nunca se suman dos archivos completos ni se conserva un stock editado del anterior.
-  let rows=null,date='',info={},format='';const ext=file.name.toLowerCase();
+  let rows=null,date='',info={},format='',importMeta=null;const ext=file.name.toLowerCase();
   if(ext.endsWith('.pdf')){const parsed=await window.WOEPdfInventory.parse(file);rows=parsed.rows;date=parsed.date;format=parsed.format||'pdf-clasico';}
-  else if(ext.endsWith('.xls')){const parsed=await window.WOELegacyXLS.parse(file);rows=parsed.rows;date=parsed.date;format='xls-legacy';}
+  else if(ext.endsWith('.xls')){const parsed=await window.WOELegacyXLS.parse(file);rows=parsed.rows;date=parsed.date;format='xls-legacy';importMeta=parsed;}
   else if(ext.endsWith('.csv')){const matrix=parseCsv(await file.text());const h=(matrix.shift()||[]).map(String);rows=matrix.map(r=>Object.fromEntries(h.map((col,i)=>[col,r[i]??''])));format='csv';}
   else if(ext.endsWith('.xlsm')||ext.endsWith('.xlsx')){
     const wb=await openWorkbook(file);let lastError=null;
@@ -1568,7 +1627,8 @@ async function uploadInventory(file){
   state.data.inventoryFormat=format;
   scheduleSave();render();
   const caution=state.data.inventory.filter(i=>i.stockNeedsReview).length;
-  toast(`Inventario cargado: ${info.total} SAP · conteo ${fallback}. ${caution?caution+' conversiones por confirmar.':''}`);
+  const mirrors=importMeta?.duplicateRows?` · ${importMeta.duplicateRows} filas espejo conciliadas sin duplicar stock.`:'';
+  toast(`Inventario cargado: ${info.total} SAP · conteo ${fallback}.${mirrors} ${caution?caution+' conversiones por confirmar.':''}`);
 }
 
 async function uploadTransit(file){
