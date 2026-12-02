@@ -207,7 +207,7 @@
 <section class="stats" id="stats"><article class="metric"><div class="metric-label">Artículos del inventario <span>▣</span></div><div class="metric-main" id="statProducts">0</div><div class="metric-note">Catálogo de códigos SAP</div></article><article class="metric"><div class="metric-label">Listos para pedido <span>✓</span></div><div class="metric-main" id="statReady">0</div><div class="metric-note">Consumo y stock validados</div></article><article class="metric"><div class="metric-label">Con revisión pendiente <span>◎</span></div><div class="metric-main" id="statPending">0</div><div class="metric-note">Conciliación o captura manual</div></article><article class="metric accent"><div class="metric-label">Artículos para solicitar <span>↗</span></div><div class="metric-main" id="statOrder">0</div><div class="metric-note">Con sugerencia mayor que cero</div></article></section>
 <section class="data-section" id="filesSection"><div class="section-bar"><div><h2>1. Inventario inicial y motores</h2><p id="sourceDate">Paso 1: inventario inicial. Paso 2: los tres motores Excel.</p></div><button class="text-btn" id="toggleFiles">Ocultar fuentes <span>⌃</span></button></div><div class="sources" id="sources">
 <div class="source-stage">PASO 1 · INVENTARIO / STOCK INICIAL</div>
-<label class="source-card extra-source" data-step="inventory"><div class="source-top"><span class="source-number">INV</span><span class="source-status" id="statusInv">Sin cargar</span></div><strong>Inventario / Stock inicial</strong><small>PDF #GAS, PDF de inventario, Excel consolidado y Excel .xls de SAP</small><span class="source-link">Seleccionar archivo ↥</span><input accept=".pdf,.xlsx,.xlsm,.xls,.csv" hidden id="invInput" type="file"/><span class="lock-hint hidden" id="inventoryLockHint"></span></label>
+<label class="source-card extra-source" data-step="inventory"><div class="source-top"><span class="source-number">INV</span><span class="source-status" id="statusInv">Sin cargar</span></div><strong>Inventario / Stock inicial</strong><small>PDF #GAS, Conteo Diario (Alimentos), PDF de inventario, Excel consolidado y .xls SAP</small><span class="source-link">Seleccionar archivo ↥</span><input accept=".pdf,.xlsx,.xlsm,.xls,.csv" hidden id="invInput" type="file"/><span class="lock-hint hidden" id="inventoryLockHint"></span></label>
 <div class="source-stage">PASO 2 · LOS TRES MOTORES DE EXCEL</div>
 <label class="source-card" data-step="motor"><div class="source-top"><span class="source-number">01</span><span class="source-status" id="status01">Sin cargar</span></div><strong>Auditoría de transacciones</strong><small id="summary01">Transacciones y venta diaria</small><span class="source-link">Seleccionar Excel .xlsm / .xlsx ↥</span><input accept=".xlsm,.xlsx" hidden id="motor01Input" type="file"/></label>
 <label class="source-card" data-step="motor"><div class="source-top"><span class="source-number">02</span><span class="source-status" id="status02">Sin cargar</span></div><strong>Uso y stock</strong><small id="summary02">Consumo ideal por artículo</small><span class="source-link">Seleccionar Excel .xlsm / .xlsx ↥</span><input accept=".xlsm,.xlsx" hidden id="motor02Input" type="file"/></label>
@@ -262,7 +262,7 @@
 <section class="view hidden" id="view-tendencia"><div class="section-bar"><div><h2>Evolución del consumo</h2><p>Uso ideal diario del Motor 02. La tendencia de ventas aparece como contexto, no como consumo de inventario.</p></div></div><div class="trend-panel"><div class="trend-select"><label>Artículo a analizar</label><select id="trendItemSelect"></select></div><div class="trend-metrics"><div><span>Promedio 7 días</span><strong id="trendRecent">—</strong></div><div><span>Promedio anterior</span><strong id="trendPrevious">—</strong></div><div><span>Variación</span><strong id="trendChange">—</strong></div><div><span>Días con registros</span><strong id="trendDays">—</strong></div></div><div class="chart-area" id="chartArea"><div class="empty-chart">Selecciona un artículo con historial de uso.</div></div><div class="trend-notes" id="trendNotes"></div></div><div class="section-bar chart-section"><div><h2>Contexto de operación</h2><p>Transacciones y actividad del Motor 01, más referencias de venta del Motor 03.</p></div></div><div class="context-grid"><div class="context-box"><span>Transacciones · último día disponible</span><strong id="lastTransactions">—</strong><small id="lastTransactionsDay"></small></div><div class="context-box"><span>Venta neta · último día disponible</span><strong id="lastSales">—</strong><small>Motor 01 · fuente de contexto</small></div><div class="context-box"><span>Renglones de productos · Motor 03</span><strong id="posLines">—</strong><small>Registros consolidados por producto y día</small></div></div></section>
 <section class="view hidden" id="view-conciliacion"><div class="section-bar"><div><h2>Conciliación de catálogos</h2><p>SAP del inventario ≠ IDArticulo del Motor 02. Confirma enlaces antes de hacer un pedido definitivo.</p></div><button class="btn ghost" id="bulkConfirm">✓ Confirmar coincidencias seguras</button></div><div class="notice">Se pueden consultar sugerencias por similitud de nombre, pero **no se equiparan códigos diferentes**. Las unidades de uso que no se puedan convertir requieren captura manual.</div><div class="table-scroll"><table class="data-table"><thead><tr><th>INVENTARIO SAP</th><th>SUGERENCIA DE USO</th><th class="num">CONFIANZA</th><th>ESTADO</th><th>ACCIÓN</th></tr></thead><tbody id="reconcileBody"></tbody></table></div></section>
 <section class="settings-wrap reset-zone" id="resetZone"><div class="section-bar compact"><div><h2>Administración de datos</h2><p>Las acciones eliminan únicamente el conjunto seleccionado, previa confirmación. Descarga antes un respaldo privado si lo necesitas.</p></div></div><div class="reset-actions"><button class="btn ghost" id="clearMotors">Borrar motores 01 / 02 / 03</button><button class="btn ghost" id="clearInventory">Borrar todos los artículos de inventario</button><button class="btn ghost" id="clearTransit">Borrar todo el stock en tránsito</button><button class="btn ghost" id="clearReceived">Borrar entradas ya recibidas</button><button class="btn ghost" id="clearTransfersFooter">Borrar transferencias entre almacenes</button><button class="btn ghost" id="clearUses">Borrar todos los usos por día (motor, alterno y manual)</button><button class="btn ghost" id="clearSupplement">Borrar solo uso alterno Excel</button><button class="btn danger" id="resetAllBtn">↺ Reiniciar todo</button></div></section>
-<footer class="footer">Pedidos WOE · Planificación local · Revisa cantidades y múltiplos antes de realizar el pedido en el sistema oficial. <span class="version-mark">v10.0.0</span></footer>
+<footer class="footer">Pedidos WOE · Planificación local · Revisa cantidades y múltiplos antes de realizar el pedido en el sistema oficial. <span class="version-mark">v11.0.0</span></footer>
 </div>
 </main>
 </div>
@@ -492,7 +492,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const unit=selectedUnit(item,o),workingItem={...item,unit},supplier=supplierForSap(item.sap);
     const linkId=(o.usageId!==undefined)?String(o.usageId||''):String(item.autoLink||'');
     const manual=o.manual!==undefined&&o.manual!==null&&o.manual!=='';
-    const stock=stockFromPdf(item,o),receipt=cleanDate(cfg.receiptDate),snapshot=cleanDate(state.data.inventoryDate);
+    const stock=stockFromPdf(item,o),receipt=cleanDate(cfg.receiptDate),snapshot=cleanDate(item.stockDate)||cleanDate(state.data.inventoryDate);
     const now=orderDay(cfg),next=receipt?nextDelivery(receipt,cfg.deliveryWeekdays):'';
     const transit=transitFor(item,state,o,unit,receipt,next,snapshot);
     const manualInbound=Math.max(0,num(o.inbound,0));
@@ -715,9 +715,59 @@ function parseGasReport(pages){
  if(expected!==null&&rows.length!==expected)throw Error(`El PDF #GAS contiene ${expected} artículos, pero se leyeron ${rows.length}. No se importó el conteo incompleto.`);
  return {rows,date,expected,format:'pdf-gas',unresolved};
 }
+/* Conteo diario de Alimentos: una fila por SAP y por caducidad. La carga
+   consolida solo las unidades de PIEZAS; CANT. UNID. no es una cantidad extra
+   cuando el conteo incluye equivalencias. Nunca suma caducidades al vuelo
+   en la vista: primero valida los 99 renglones y luego consolida los 81 SAP. */
+function parseDailyFoodReport(pages){
+  const text=pages.flat().map(s=>s.text).join('\n');
+  const header=text.match(/Art[ií]culos\s+en\s+lista\s*:\s*(\d+)[\s\S]*?Renglones\s*:\s*(\d+)/i);
+  const expectedSap=header?Number(header[1]):null,expectedLines=header?Number(header[2]):null;
+  const d=text.match(/Reporte\s+generado\s*:\s*(\d{1,2})\/(\d{1,2})\/(\d{4})/i)
+     ||text.match(/Inicio\s+del\s+conteo\s*:\s*(\d{1,2})\/(\d{1,2})\/(\d{4})/i);
+  if(!d)throw Error('No se encontró la fecha del conteo diario; no se modificarán las existencias.');
+  const date=`${d[3]}-${d[2].padStart(2,'0')}-${d[1].padStart(2,'0')}`;
+  const entries=new Map(),seenRows=[];
+  for(const spans of pages){
+    for(const cell of spans){
+      if(Math.abs(cell.x-130)>3||!/^[0-9]{5,8}$/.test(cell.text.trim()))continue;
+      const sap=cell.text.trim();
+      // En este PDF todas las columnas de la misma fila están alineadas
+      // con desviaciones inferiores a 1 punto en el eje Y.
+      const siblings=spans.filter(s=>Math.abs(s.y-cell.y)<=2.25);
+      const col=(lo,hi)=>siblings.filter(s=>s.x>=lo&&s.x<hi).sort((a,b)=>a.x-b.x).map(s=>s.text.trim()).join(' ').trim();
+      const family=col(34,128),name=col(186,543),rawPieces=col(543,601),rawBulk=col(601,658),unit=col(660,730),expiry=col(731,812);
+      if(!family||!name||!rawPieces||!unit)continue;
+      const m=rawPieces.match(/^([\d]+(?:[.,]\d+)?)\s*(REB|PQT|PZA|UND)?$/i);
+      if(!m)throw Error(`No se pudo interpretar PIEZAS del SAP ${sap}: «${rawPieces}».`);
+      const qty=Number(m[1].replace(',','.'));
+      if(!Number.isFinite(qty)||qty<0)throw Error(`Piezas inválidas para SAP ${sap}.`);
+      // Si un producto llega a tener masa/litros positiva, esa cantidad NO se
+      // puede sumar a piezas sin equivalencia expresa.
+      const extra=rawBulk.replace(/\s/g,'');
+      if(extra&&extra!=='—'&&extra!=='-'&&Number(extra.replace(',','.'))>0){
+        throw Error(`El SAP ${sap} tiene kilos/litros adicionales (${rawBulk}). Requiere conciliación antes de importar.`);
+      }
+      seenRows.push({sap,name,qty,expiry});
+      if(!entries.has(sap))entries.set(sap,{sap,family,name,pieces:0,unit:'PZA',lots:[]});
+      const item=entries.get(sap);
+      if(item.name!==name)throw Error(`El SAP ${sap} tiene descripciones distintas entre fechas de caducidad.`);
+      item.pieces=Math.round((item.pieces+qty)*1e6)/1e6;
+      item.lots.push({expiry:/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(expiry)?expiry:'',pieces:qty});
+    }
+  }
+  if(!seenRows.length)throw Error('El PDF de conteo diario no contiene filas reconocibles.');
+  if(expectedLines!==null&&expectedLines!==seenRows.length)throw Error(`El conteo diario contiene ${expectedLines} renglones, pero se leyeron ${seenRows.length}; no se importó parcialmente.`);
+  if(expectedSap!==null&&expectedSap!==entries.size)throw Error(`El conteo diario tiene ${expectedSap} SAP únicos, pero se reconocieron ${entries.size}; no se importó parcialmente.`);
+  const rows=[...entries.values()].map(x=>({'SAP':x.sap,'FAMILIA':x.family,'PRODUCTO DESCRIPCION':x.name,'PIEZAS':x.pieces,'CANT. UNID.':null,'UNIDAD':'PZA','SOURCE STOCK UNIT':'PZA','SOURCE STOCK VALUE':`${x.lots.length} lote(s) por caducidad`, 'STOCK LOTS':x.lots}));
+  return {rows,date,expected:entries.size,lines:seenRows.length,format:'pdf-diario-alimentos'};
+}
 async function parse(file){
   const streams=await extractPdfStreams(new Uint8Array(await file.arrayBuffer()));
   if(!streams.length)throw Error('No se encontró texto de inventario dentro del PDF. Los PDF escaneados requieren Excel o un PDF con texto seleccionable.');
+  if(streams.some(content=>content.includes('CONTEO DIARIO')&&content.includes('ALIMENTOS'))){
+    const pages=await readSpans(file);return parseDailyFoodReport(pages);
+  }
   if(streams.some(content=>content.includes('CONTEO APP'))){
     const pages=await readSpans(file);return parseGasReport(pages);
   }
@@ -1115,7 +1165,8 @@ function sourceStatus(){
   $('statusInv').textContent=haveData()?'Cargado':'Listo para subir';$('statusInv').classList.toggle('loaded',haveData());
   $('invInput').disabled=false;document.querySelector('[data-step="inventory"]').classList.remove('locked');$('inventoryLockHint').textContent='';
   const ts=d.inventoryGenerated?d.inventoryGenerated.slice(0,10):'';
-  $('sourceDate').textContent=ts?`Inventario ${state.data.inventoryFilename||''} · Fecha del conteo: ${state.data.inventoryDate||'pendiente'}`:'Paso 1: carga el inventario inicial (PDF #GAS, PDF clásico, Excel XLSX o XLS). Paso 2: los motores Excel.';
+  const daily=state.data.dailyFoodCount;
+  $('sourceDate').textContent=ts?`Inventario ${state.data.inventoryFilename||''} · Fecha base: ${state.data.inventoryDate||'pendiente'}${daily?' · Alimentos '+daily.date+' ('+daily.saps+' SAP actualizados)':''}`:'Paso 1: carga el inventario inicial (también admite Conteo Diario de Alimentos). Paso 2: los motores Excel.';
   const alt=d.supplementaryUsage||{};const altCount=Object.keys(alt.bySap||{}).length;const matching=d.inventory.filter(item=>Number(alt.bySap?.[item.sap]?.promedio)>0).length;
   $('supplementHint').innerHTML=alt.file?`<strong>Uso alterno: ${esc(alt.file)}</strong> · ${altCount} SAP con promedio positivo · ${matching} coinciden con el inventario. Se utiliza solo si el Motor 02 tiene uso diario vacío o cero; los usos manuales tienen prioridad.`:'Uso diario alterno: sin cargar. Complementa únicamente consumos vacíos o cero del Motor 02.';
   $('supplementHint').classList.toggle('loaded',!!alt.file);$('supplementBtn').classList.toggle('supplement-top',!!alt.file);
@@ -1422,8 +1473,8 @@ function updateUsageSelect(query=''){const list=availableUsageOptions(query);con
 }
 function openDetail(sap){const item=state.data.inventory.find(x=>x.sap===sap);if(!item)return;
   currentDetail=sap;const r=Core.derive(item,state,usageIndex),o=detailOverride();
-  $('detailTitle').textContent=item.name;$('detailSubtitle').textContent=`SAP ${sap} · ${item.family} · ${r.unit}`;
-  $('detailSource').innerHTML=`<strong>Proveedor: ${esc(supplierName(r.supplier))}</strong><div>La unidad predeterminada del pedido es PZA. Si cambias a KG/L, valida equivalencias.</div><strong>Inventario original</strong><div>PIEZAS: ${Core.format(item.pieces,3)} · CANT. UNID.: ${item.bulk===null?'—':Core.format(item.bulk,3)} ${esc(item.unit)}</div><div>Tránsito documentado: ${Core.format(r.transit.pieces,3)} PZA · Aplicable al horizonte: ${Core.format(r.transit.activePieces,3)} PZA (${Core.format(r.transit.beforePieces,3)} hasta recepción + ${Core.format(r.transit.laterPieces,3)} posterior). Ajuste manual: ${Core.format(r.manualInbound,3)} ${esc(r.unit)}</div><div>Sugerencia de asociación: ${item.suggestions?.[0]?`${esc(item.suggestions[0].name)} (${Core.format(item.suggestions[0].score,1)}%)`:'ninguna'}</div>`;
+  $('detailTitle').textContent=item.name;$('detailSubtitle').textContent=`SAP ${sap} · ${item.family} · ${r.unit} · Conteo ${item.stockDate||state.data.inventoryDate||'sin fecha'}`;
+  $('detailSource').innerHTML=`<strong>Proveedor: ${esc(supplierName(r.supplier))}</strong><div>La unidad predeterminada del pedido es PZA. Si cambias a KG/L, valida equivalencias.</div><strong>Inventario original</strong>${item.stockLots?.length?`<div>${item.stockLots.length} caducidad(es) sumadas por SAP; total del conteo diario</div>`:''}<div>PIEZAS: ${Core.format(item.pieces,3)} · CANT. UNID.: ${item.bulk===null?'—':Core.format(item.bulk,3)} ${esc(item.unit)}</div><div>Tránsito documentado: ${Core.format(r.transit.pieces,3)} PZA · Aplicable al horizonte: ${Core.format(r.transit.activePieces,3)} PZA (${Core.format(r.transit.beforePieces,3)} hasta recepción + ${Core.format(r.transit.laterPieces,3)} posterior). Ajuste manual: ${Core.format(r.manualInbound,3)} ${esc(r.unit)}</div><div>Sugerencia de asociación: ${item.suggestions?.[0]?`${esc(item.suggestions[0].name)} (${Core.format(item.suggestions[0].score,1)}%)`:'ninguna'}</div>`;
   $('editUnit').value=r.unit;
   $('editUsageId').value='';updateUsageSelect();$('editUsageId').value=r.linkId||'';
   $('usageSearch').value='';$('editStock').value=r.stock===null?'':r.stock;
@@ -1702,7 +1753,7 @@ function parseCsv(text){const result=[],raw=text.replace(/^\ufeff/,'');let cells
   }
   if(cell||cells.length){cells.push(cell);result.push(cells);}return result;
 }
-function normalizeInventoryRows(rows){if(!rows.length)throw Error('Archivo de inventario vacío.');const records=[];
+function normalizeInventoryRows(rows,{partial=false,date=''}={}){if(!rows.length)throw Error('Archivo de inventario vacío.');const records=[];
   for(const row of rows){const mapped={};for(const [k,v] of Object.entries(row))mapped[Core.norm(k)]=v;
     const sap=String(mapped.SAP||mapped['CODIGO SAP']||mapped.CODIGO||'').replace(/\.0$/,'').trim();if(!/^\d{5,8}$/.test(sap))continue;
     const name=String(mapped['PRODUCTO DESCRIPCION']||mapped['PRODUCTO']||mapped['DESCRIPCION']||mapped['ITEM NAME']||mapped['PRODUCTO DESCRIPCION COMPLETA']||'').replace(/^\d+\s*[-–]\s*/,'');
@@ -1711,17 +1762,29 @@ function normalizeInventoryRows(rows){if(!rows.length)throw Error('Archivo de in
     const pieces=qty(mapped.PIEZAS??mapped['CANTIDAD PIEZAS']??mapped['STOCK INICIAL']??mapped['STOCK ACTUAL']??mapped.EXISTENCIA??mapped.EXISTENCIAS??mapped['CANTIDAD CONTADA']??mapped['INVENTARIO FISICO']??mapped.CANTIDAD??null);
     const bulk=qty(mapped['CANT UNID']??mapped['CANTIDAD UNID']??mapped['CANT UNIDADES']??null);
     if(pieces===null&&bulk===null)continue;
-    records.push({sap,name,unit,pieces:pieces??0,bulk,family:String(mapped.FAMILIA||'Sin familia'),stockNeedsReview:!!mapped['STOCK NEEDS REVIEW'],stockUnavailable:!!mapped['STOCK UNAVAILABLE'],sourceStockUnit:String(mapped['SOURCE STOCK UNIT']||unit),sourceStockValue:mapped['SOURCE STOCK VALUE']??null});
+    records.push({sap,name,unit,pieces:pieces??0,bulk,family:String(mapped.FAMILIA||'Sin familia'),stockNeedsReview:!!mapped['STOCK NEEDS REVIEW'],stockUnavailable:!!mapped['STOCK UNAVAILABLE'],sourceStockUnit:String(mapped['SOURCE STOCK UNIT']||unit),sourceStockValue:mapped['SOURCE STOCK VALUE']??null,stockLots:mapped['STOCK LOTS']||null});
   }
   if(!records.length)throw Error('No se detectaron columnas SAP, producto y piezas en el inventario.');
-  const original=new Map(state.data.inventory.map(i=>[i.sap,i]));let updated=0,added=0;
-  const next=new Map();for(const entry of records){const prev=original.get(entry.sap);
-    if(prev){next.set(entry.sap,{...prev,...entry,name:entry.name||prev.name});updated++;}
-    else{next.set(entry.sap,{...entry,packHint:1,suggestions:[]});added++;}
+  const original=new Map(state.data.inventory.map(i=>[String(i.sap),i]));let updated=0,added=0,skipped=0;
+  const next=partial?new Map(original):new Map(),touched=new Set();
+  for(const entry of records){const prev=original.get(entry.sap),effectiveDate=String(prev?.stockDate||state.data.inventoryDate||'');
+    if(partial&&prev&&date&&effectiveDate&&date<effectiveDate){skipped++;continue;}
+    if(prev){
+      const updatedItem={...prev,...entry,name:entry.name||prev.name};
+      if(partial)updatedItem.stockDate=date;
+      else delete updatedItem.stockDate; // Un nuevo conteo completo reemplaza cualquier fecha parcial anterior.
+      next.set(entry.sap,updatedItem);updated++;
+    }
+    else{next.set(entry.sap,{...entry,packHint:1,suggestions:[],...(partial?{stockDate:date}:{})});added++;}
+    touched.add(entry.sap);
   }
+  if(partial&&!touched.size)throw Error('El conteo diario es anterior a todos los registros actuales. No se modificó el inventario.');
   state.data.inventory=[...next.values()].sort((a,b)=>(a.family||'').localeCompare(b.family||'','es')||a.sap.localeCompare(b.sap));
-  state.overrides=Object.fromEntries(Object.entries(state.overrides).filter(([sap])=>next.has(sap)).map(([sap,o])=>{const {stock,stockVerified,reviewed,reviewSignature,...rest}=o||{};return [sap,rest];}));
-  rebuildSuggestions();return {updated,added,total:next.size};
+  state.overrides=Object.fromEntries(Object.entries(state.overrides).filter(([sap])=>next.has(sap)).map(([sap,o])=>{
+    if(partial&&!touched.has(sap))return [sap,o];
+    const {stock,stockVerified,reviewed,reviewSignature,...rest}=o||{};return [sap,rest];
+  }));
+  rebuildSuggestions();return {updated,added,total:next.size,skipped,touched:touched.size};
 }
 async function getXlsxInventoryDate(book, name){
   const path=book.sheets.get(name),entry=book.zip.file(path);if(!entry)return '';
@@ -1734,7 +1797,7 @@ async function uploadInventory(file){
   // Inventarios son fotos completas del stock: cada nueva carga SUSTITUYE el anterior.
   // Nunca se suman dos archivos completos ni se conserva un stock editado del anterior.
   let rows=null,date='',info={},format='',importMeta=null;const ext=file.name.toLowerCase();
-  if(ext.endsWith('.pdf')){const parsed=await window.WOEPdfInventory.parse(file);rows=parsed.rows;date=parsed.date;format=parsed.format||'pdf-clasico';}
+  if(ext.endsWith('.pdf')){const parsed=await window.WOEPdfInventory.parse(file);rows=parsed.rows;date=parsed.date;format=parsed.format||'pdf-clasico';importMeta=parsed;}
   else if(ext.endsWith('.xls')){const parsed=await window.WOELegacyXLS.parse(file);rows=parsed.rows;date=parsed.date;format='xls-legacy';importMeta=parsed;}
   else if(ext.endsWith('.csv')){const matrix=parseCsv(await file.text());const h=(matrix.shift()||[]).map(String);rows=matrix.map(r=>Object.fromEntries(h.map((col,i)=>[col,r[i]??''])));format='csv';}
   else if(ext.endsWith('.xlsm')||ext.endsWith('.xlsx')){
@@ -1750,16 +1813,22 @@ async function uploadInventory(file){
     if(!rows)throw lastError||Error('No se encontró una hoja de inventario con SAP y piezas.');
   }else throw Error('Formato de inventario no compatible; selecciona PDF, XLS, XLSX, XLSM o CSV.');
   if(!rows?.length)throw Error('No hay artículos en el inventario. No se modificaron tus datos anteriores.');
-  info=normalizeInventoryRows(rows);
-  const fallback=date||Core.orderDay(state.settings);
-  state.data.inventoryDate=fallback;
-  state.data.inventoryGenerated=date?date+'T00:00:00':new Date().toISOString();
-  state.data.inventoryFilename=file.name;
-  state.data.inventoryFormat=format;
+  const isDaily=format==='pdf-diario-alimentos',fallback=date||Core.orderDay(state.settings);
+  info=normalizeInventoryRows(rows,{partial:isDaily,date:fallback});
+  if(!isDaily||!state.data.inventoryDate){
+    state.data.inventoryDate=fallback;
+    state.data.inventoryGenerated=date?date+'T00:00:00':new Date().toISOString();
+    state.data.inventoryFilename=file.name;
+    state.data.inventoryFormat=format;
+  }
+  if(isDaily){
+    state.data.dailyFoodCount={file:file.name,date:fallback,saps:info.touched,lines:importMeta?.lines||rows.length,updated:info.updated,added:info.added};
+  }else{state.data.dailyFoodCount=null;}
   scheduleSave();render();
   const caution=state.data.inventory.filter(i=>i.stockNeedsReview).length;
   const mirrors=importMeta?.duplicateRows?` · ${importMeta.duplicateRows} filas espejo conciliadas sin duplicar stock.`:'';
-  toast(`Inventario cargado: ${info.total} SAP · conteo ${fallback}.${mirrors} ${caution?caution+' conversiones por confirmar.':''}`);
+  const headline=isDaily?`Conteo diario actualizado: ${info.touched} SAP (${info.updated} existentes, ${info.added} nuevos), ${info.total} artículos en el catálogo. Fecha ${fallback}. ${info.skipped?info.skipped+' SAP omitidos por ser conteos anteriores.':''}`:`Inventario cargado: ${info.total} SAP · conteo ${fallback}.${mirrors}`;
+  toast(`${headline} ${caution?caution+' conversiones por confirmar.':''}`);
 }
 
 async function uploadTransit(file){

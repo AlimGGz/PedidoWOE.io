@@ -1,48 +1,49 @@
-# Pedidos WOE · versión 10.0.0
+# Pedidos WOE · versión 11.0.0
 
-Aplicación local de un solo archivo `index.html`, lista para publicarse en GitHub Pages. Mantiene el lector de inventarios PDF/XLS/XLSX, los tres motores, uso alterno, artículos recibidos, pedidos en tránsito, proveedores y exportación a Excel.
+## Nuevo formato admitido: Conteo Diario de Alimentos (PDF)
 
-## Novedades
+La sección **Inventario / Stock inicial** ahora permite cargar el archivo exportado por la herramienta de Conteo Diario de Alimentos. Sigue admitiendo los formatos anteriores: PDF de inventario contado, PDF #GAS / CONTEO APP, Excel consolidado `.xlsx` y reporte de inventario `.xls`.
 
-### 1. Traspasos de materiales · opcional
+### Datos interpretados
 
-1. Carga primero **Inventario / Stock inicial** y comprueba **Fecha del stock inicial**.
-2. Abre **Traspasos entre almacenes**, verifica el almacén propio (por defecto `B016`) y carga `Traspasos_Materiales_B016.xlsm` o un `.xlsx` con las mismas columnas.
-3. El lector utiliza solamente la hoja `Datos`, con las columnas `Operacion`, `almacen_orig`, `almacen_dest`, `codigo`, `material`, `estado`, `cantidad`, `fecha` y `UMB`.
-4. **Solo estado Confirmado**. El reporte de ejemplo contiene **31 entradas y 4 salidas confirmadas** para B016. Las **3 salidas Enviado** se excluyen.
-5. Si B016 es **destino**, la cantidad convertida a piezas **se suma**; si B016 es **origen**, **se resta**. Se aplica únicamente cuando la fecha del movimiento es posterior a la fecha del conteo y no posterior a la fecha actual configurada.
-6. Un traspaso anterior o igual al conteo NO vuelve a sumarse, porque ya debería incluirse en el stock registrado. Cargar exactamente el mismo reporte dos veces reemplaza su copia anterior, no duplica los traspasos.
-7. Las unidades `PZA`, `UND` y equivalentes se aplican directamente. En `L`, `KG` o unidades de masa/volumen se busca el contenido por envase en el nombre del producto. Si falta la equivalencia, se deja pendiente de validación y no se suma o resta un número supuesto de piezas. Un resultado fraccionario se aplica **pero se marca para revisión** antes de utilizar el pedido final.
-8. La lista permite retirar renglones por separado, o borrar todos los traspasos sin eliminar los motores ni los demás archivos.
+- **SAP:** identificador único para agrupar y relacionar artículos con motores, recepción, tránsito y proveedor.
+- **PRODUCTO** y **FAMILIA:** se conservan en el catálogo.
+- **PIEZAS:** existencia contada; se aceptan expresamente las filas con cero. `0 REB` y `0 PQT` se interpretan como cero.
+- **CADUCIDAD:** una misma clave SAP puede aparecer en varias filas. Las piezas de cada fecha se **suman por SAP**. Se guarda el desglose por caducidad como referencia, pero la tabla de pedido muestra el stock total en piezas.
+- **CANT. UNID.:** corresponde a una medida complementaria en kg/litros; nunca se suma automáticamente a piezas. Si llegara a ser positiva y se requiriera una conversión, el lector rechazará el documento para evitar un stock incorrecto.
+- **Fecha de stock:** se toma de `Reporte generado` (o, como alternativa, `Inicio del conteo`), **no del nombre del archivo**, ni de los vencimientos.
 
-### 2. Editar haciendo doble clic
+### Importación parcial, sin borrar el resto del inventario
 
-En la **Propuesta de pedido**, haz doble clic sobre:
-- **Tipo de uso:** abre la edición del artículo para confirmar su vínculo con Motor 02 o capturar uso manual.
-- **Stock inicial:** edita la cantidad directamente en la celda, guarda con Enter o cancela con Esc.
-- **Recibidos / traspasos:** permite registrar una corrección fechada en piezas positivas o negativas para las recepciones; se conserva el registro original.
-- **En tránsito:** abre captura rápida para agregar una cantidad en piezas y su fecha prevista.
-- **Al recibir:** permite aplicar una corrección manual al saldo proyectado; no reemplaza el inventario físico y debe revisarse al actualizar los motores o el stock.
-- **Uso/día ajustado:** edita la **base diaria**, antes de la variación global, y recalcula la cifra mostrada.
+A diferencia del inventario general, el Conteo Diario de Alimentos es **parcial**: actualiza solo los códigos SAP incluidos, agrega los SAP nuevos y deja intactos los artículos ausentes. No suma el conteo nuevo a una cantidad vieja del mismo artículo; la **sustituye**. Si un artículo trae cero, su stock queda en cero. Los cambios manuales previos de stock se borran solamente para los SAP actualizados, mientras que las asociaciones al motor y los usos manuales permanecen.
 
-No se permite la edición directa de **SAP, Artículo, Cobertura, Pedir, Estado o Revisión**. La última se sigue confirmando con el botón Revisar/Revisado.
+Cada artículo actualizado guarda su **propia fecha de stock**, que se emplea para proyectar consumo, transferencias, entradas y tránsito en ese SAP. Los demás artículos continúan con su fecha del inventario general. Un conteo diario más antiguo no reemplaza uno posterior para el mismo SAP.
 
-### 3. Filtros de familia
+Cuando se carga más tarde un **inventario general**, ese archivo completo sustituye el catálogo y el stock, y se limpian las fechas individuales del conteo diario anterior.
 
-La opción **Seleccionar todas las familias** marca todas. Se pueden desmarcar las que se desea excluir. Si se desmarcan todas, no aparece ningún artículo hasta volver a marcar una o seleccionar todas. Al cambiar de proveedor, se restablece el filtro de familias para mostrar sus artículos correspondientes.
+### Pruebas realizadas con el archivo entregado
 
-### 4. Días de seguridad decimales
+- Archivo: `Conteo_Diario_Alimentos_2026-11-28_03-43.pdf`
+- Fecha extraída del reporte: **27/11/2026**.
+- **99 filas** leídas y validadas contra el encabezado; **81 SAP distintos**.
+- Ejemplos: SAP **149300**, pastel de chocolate = **6 piezas** (3 + 3); SAP **149557**, cake pop chocolate = **23 piezas** (2 + 21); SAP **149385**, supremas de toronja = **9 piezas** (sumadas en seis caducidades); SAP **149736**, croissant = **29 piezas** (11 + 18).
+- Integración con inventario general de 253 artículos: 67 actualizados, 14 añadidos y **267 SAP finales**, sin borrar artículos de otras familias.
+- Reimportar el mismo PDF **no duplica** cantidades. Las pruebas de regresión de lectura de PDF clásico (253 SAP) y PDF #GAS (256 SAP) fueron correctas.
 
-Se usa un deslizador de **0 a 5 días**, en incrementos de 0.05. También se puede introducir directamente un valor numérico, como **0.50, 0.75, 1.20, 1.60 o 1.75**.
+### Uso
 
-La parte entera se calcula como días completos de demanda; la fracción se calcula como la parte proporcional del siguiente día. Por ejemplo, a **4.8 piezas por día**, **1.75 días** son **8.4 piezas de demanda de seguridad** antes del redondeo del pedido. Si se activa el patrón semanal del Motor 01, cada día se pondera con su factor correspondiente, incluida la fracción del último día.
+1. Abre Pedidos WOE, apartado **Inventario / Stock inicial**.
+2. Selecciona el PDF de Conteo Diario de Alimentos; la aplicación identificará el formato automáticamente.
+3. Verifica en la parte superior la fecha y el número de SAP actualizados.
+4. En **Propuesta de pedido**, consulta los artículos del proveedor correspondiente.
+5. Cuando corresponda, carga los motores y revisa manualmente las cantidades antes de enviar el pedido.
 
-## Principio del cálculo
+### Precauciones
 
-El inventario inicial es la fotografía a fecha del conteo. Para proyectar el saldo se descuenta el consumo por cada fecha posterior y se suman o restan recepciones, pedidos en tránsito aplicables y traspasos confirmados por fechas. El pedido cubre la demanda hasta la siguiente recepción más el stock de seguridad decimal, considerando mercancía en tránsito solo a partir de su entrega programada. Toda diferencia de unidades sin equivalencia se señala para validación.
+El conteo es una **fotografía histórica**. La aplicación proyecta consumo desde su fecha, pero **no elimina automáticamente productos vencidos** ni predice la merma por caducidad. Los artículos caducados, ya utilizados o mermados deben ajustarse de acuerdo con la operación real antes de enviar el pedido.
 
-**Atención:** el control no puede inferir si un traspaso posterior al conteo quedó incorporado manualmente en otro ajuste del stock. Confirma que no se haya registrado dos veces. Las correcciones de stock proyectado y entradas recibidas conservan una traza manual, pero requieren revisión operativa antes de enviar un pedido real.
+Las recomendaciones no sustituyen los registros oficiales de WOE ni la verificación física de existencias.
 
-## Publicación
+## Instalar en GitHub Pages
 
-Sube únicamente `index.html` a la raíz del repositorio público de GitHub Pages. No publiques reportes de inventario, pedidos, motores, transferencias ni respaldos privados. El lector de Excel y las demás dependencias necesarias están embebidas en `index.html` para funcionar sin CDN. Conserva `JSZip-LICENSE.md` en el paquete de distribución.
+Sustituye el `index.html` de la versión anterior por el de esta carpeta. Actualiza con **Ctrl + F5** tras la publicación. No publiques datos privados (inventarios, motores, archivos de compras) en el repositorio. Todos los archivos se procesan localmente en el navegador. Se incluye la licencia de la biblioteca Excel integrada en `JSZip-LICENSE.md`.
