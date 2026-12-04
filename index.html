@@ -181,6 +181,21 @@
 .quick-dialog input{display:block;width:100%;min-height:38px;padding:8px;border:1px solid #d2e2d4;border-radius:8px;margin-top:6px}
 .quick-dialog .actions{display:flex;gap:9px;justify-content:flex-end;margin-top:20px}
 @media print{#transferSection,.quick-dialog{display:none!important}}
+
+/* WOE v12: análisis de uso ideal/real por periodo, sin afectar transacciones. */
+.cost-source-row{display:grid;grid-template-columns:minmax(250px,2fr) minmax(210px,1fr);gap:14px;align-items:end}
+.cost-field{display:flex;flex-direction:column;gap:7px;font-size:11px;color:#45664d;font-weight:750}
+.cost-field select,.cost-period input{min-height:42px;min-width:0;width:100%;padding:8px 11px;border:1px solid #d9e6d9;background:#f9fbf8;border-radius:8px;color:#1c4a33}
+.cost-upload{cursor:pointer;border:1px solid #b2d4bc;background:#ecf6ee;color:#006241;border-radius:9px;min-height:42px;display:flex;align-items:center;justify-content:center;padding:8px 12px;text-align:center;font-weight:750;font-size:11px}
+.cost-upload:hover{background:#dff1e4}
+.cost-period{display:grid;grid-template-columns:minmax(150px,1fr) minmax(150px,1fr) minmax(190px,2fr);align-items:end;gap:12px;margin-top:13px}
+.cost-period label{font-size:11px;color:#45664d;display:flex;flex-direction:column;gap:7px;font-weight:750}
+.cost-days{font-size:11px;line-height:1.55;color:#5b7f69;padding:11px 13px;background:#f2f7f0;border-radius:8px}
+.cost-summary{padding:10px 12px;background:#f7faf5;border-left:3px solid #a9cbb1;border-radius:5px}
+.pedido-unit{font-size:10px;font-weight:700;white-space:nowrap;color:#386b4d}.pedido-unit[title]{cursor:help}.usage-tag.coste{background:#e9f4f9;color:#216079;border:1px solid #c8e0ee}
+@media(max-width:760px){.cost-source-row,.cost-period{grid-template-columns:1fr 1fr}.cost-source-row .cost-field,.cost-period .cost-days{grid-column:1/-1}}
+@media(max-width:400px){.cost-period{grid-template-columns:1fr}}
+@media print{#costAnalysisSection{display:none!important}}
 </style>
 </head>
 <body>
@@ -202,7 +217,7 @@
 <main class="main">
 <header class="topbar"><div class="breadcrumb">OPERACIÓN <span> / </span><strong>Planeación de pedidos</strong></div><div class="top-actions"><span class="pill soft" id="storeTag">Sin datos</span><button class="icon-btn" id="helpBtn" title="Ayuda">?</button></div></header>
 <div class="content">
-<section class="page-heading"><div><div class="eyebrow">WOE · PLANEACIÓN DE INVENTARIOS</div><h1 id="pageTitle">Pedido WOE</h1><p id="pageSubtitle">Proyección con inventario contado, Motor 02 y promedio diario alterno por SAP cuando falten consumos.</p><div class="print-meta" id="printMeta"></div><p class="supplement-hint" id="supplementHint" aria-live="polite">Uso diario alterno: sin cargar. Complementa únicamente consumos vacíos o cero del Motor 02.</p></div><div class="header-buttons"><button class="btn ghost" type="button" id="supplementBtn" title="Si el Motor 02 tiene uso diario igual a cero o vacío, usa el Promedio del Excel por código SAP">↥ Cargar usos alternos</button><input id="supplementInput" type="file" accept=".xlsx,.xlsm" hidden/><button class="btn ghost" id="exportBtn">↓ Exportar Excel</button><button class="btn primary" id="printBtn">▤ Imprimir / PDF</button></div></section>
+<section class="page-heading"><div><div class="eyebrow">WOE · PLANEACIÓN DE INVENTARIOS</div><h1 id="pageTitle">Pedido WOE</h1><p id="pageSubtitle">Proyección con inventario contado y fuente de consumo seleccionable: motores o análisis de uso real e ideal.</p><div class="print-meta" id="printMeta"></div><p class="supplement-hint" id="supplementHint" aria-live="polite">Uso diario alterno: sin cargar. Complementa únicamente consumos vacíos o cero del Motor 02.</p></div><div class="header-buttons"><button class="btn ghost" type="button" id="supplementBtn" title="Si el Motor 02 tiene uso diario igual a cero o vacío, usa el Promedio del Excel por código SAP">↥ Cargar usos alternos</button><input id="supplementInput" type="file" accept=".xlsx,.xlsm" hidden/><button class="btn ghost" id="exportBtn">↓ Exportar Excel</button><button class="btn primary" id="printBtn">▤ Imprimir / PDF</button></div></section>
 <div class="onboarding hidden" id="onboarding"><div class="on-icon">↥</div><div><strong>Comienza con tu inventario inicial</strong><p><b>Primero</b> carga el inventario inicial (PDF o Excel) para obtener SAP y stock en piezas. <b>Después</b> importa los tres motores Excel (.xlsm/.xlsx) para calcular el uso diario. No necesitas JSON.</p></div><button class="btn primary" id="onboardingImport">Comenzar carga</button></div>
 <section class="stats" id="stats"><article class="metric"><div class="metric-label">Artículos del inventario <span>▣</span></div><div class="metric-main" id="statProducts">0</div><div class="metric-note">Catálogo de códigos SAP</div></article><article class="metric"><div class="metric-label">Listos para pedido <span>✓</span></div><div class="metric-main" id="statReady">0</div><div class="metric-note">Consumo y stock validados</div></article><article class="metric"><div class="metric-label">Con revisión pendiente <span>◎</span></div><div class="metric-main" id="statPending">0</div><div class="metric-note">Conciliación o captura manual</div></article><article class="metric accent"><div class="metric-label">Artículos para solicitar <span>↗</span></div><div class="metric-main" id="statOrder">0</div><div class="metric-note">Con sugerencia mayor que cero</div></article></section>
 <section class="data-section" id="filesSection"><div class="section-bar"><div><h2>1. Inventario inicial y motores</h2><p id="sourceDate">Paso 1: inventario inicial. Paso 2: los tres motores Excel.</p></div><button class="text-btn" id="toggleFiles">Ocultar fuentes <span>⌃</span></button></div><div class="sources" id="sources">
@@ -227,7 +242,19 @@
 <p class="weight-explanation" id="weightExplanation" aria-live="polite">El pronóstico combina 70% del promedio de los últimos 7 días y 30% del de los últimos 28 días. No modifica los consumos manuales.</p>
 <p class="formula-note"><strong>Metodología:</strong> Consumo ajustado = consumo base × (1 + variación global / 100). Se proyecta el stock desde la fecha del conteo hasta la recepción elegida, descontando consumo y sumando solo tránsitos con fecha válida. Se cubre la demanda hasta la siguiente entrega, <b>más los días de seguridad seleccionados (0 a 5, también decimales)</b>. Los pedidos en tránsito con fecha ya vencida requieren confirmar la recepción antes de sumarlos; los futuros se descuentan solo desde su fecha prevista; el modelo comprueba que no falten piezas antes de su llegada. Se redondea al múltiplo de compra. Si activas la estacionalidad semanal, cada fecha aplica el factor de transacciones de su día (Motor 01). Se asume conteo al inicio del día y recepción al inicio de la fecha elegida; no se conoce la hora exacta.</p>
 </section>
-<section class="settings-wrap" id="trafficSection"><div class="section-bar compact"><div><h2>3. Transacciones por día · Motor 01</h2><p>Histograma del promedio de transacciones observado por lunes, martes, miércoles, jueves, viernes, sábado y domingo (últimas 8 semanas disponibles). No equivale a clientes únicos.</p></div><label class="traffic-toggle"><input id="weekdayDemandEnabled" type="checkbox" checked/> Aplicar patrón semanal al pedido</label></div><div class="traffic-chart" id="trafficChart"><p>Para visualizar las transacciones carga el Motor 01.</p></div><p class="formula-note" id="trafficExplanation">El uso promedio de piezas del Motor 02 se distribuirá según el peso de las transacciones por día. El porcentaje global se aplica una sola vez, además de esta distribución.</p></section>
+<section class="settings-wrap" id="costAnalysisSection">
+ <div class="section-bar compact"><div><h2>3. Fuente para calcular el consumo diario</h2><p>Elige Motor 02 o Análisis Coste Producto (W Uso Ideal, X Uso Real; respaldo G cuando W está vacía). Motor 01 ajusta las transacciones en ambos casos.</p></div></div>
+ <div class="cost-source-row">
+  <label class="cost-field">Fuente de consumos
+   <select id="usageSourceMode" aria-label="Fuente de consumos para todos los artículos"><option value="motor">Motores (Motor 02 y Excel alterno cuando corresponda)</option><option value="coste">Análisis Coste Producto · mayor entre uso real e ideal</option></select>
+  </label>
+  <label class="cost-upload">↥ Cargar Análisis Coste Producto (.xls)<input id="costAnalysisInput" type="file" accept=".xls" hidden/></label>
+ </div>
+ <div class="cost-period"><label>Periodo inicial <input id="costPeriodFrom" type="date"/></label><label>Periodo final <input id="costPeriodTo" type="date"/></label><span id="costPeriodDays" class="cost-days">Selecciona un periodo de consumo.</span></div>
+ <p class="formula-note cost-summary" id="costReportSummary" aria-live="polite">Sin archivo de Análisis Coste Producto. Puedes seguir utilizando los motores.</p>
+ <p class="formula-note"><strong>Método:</strong> para cada SAP, se compara el consumo ideal acumulado con el consumo real registrado o, cuando no exista, el estimado por la diferencia de existencias y movimientos. Se toma el mayor total y se divide entre los días del periodo cubiertos por registros; cuando faltan días, se marca revisión. Si las fechas del reporte son discontinuas, el uso del intervalo se distribuye proporcionalmente entre los días que abarca. Los descuadres y las conversiones a piezas no verificadas se señalan para revisar. Una captura manual explícita mantiene prioridad.</p>
+ </section>
+ <section class="settings-wrap" id="trafficSection"><div class="section-bar compact"><div><h2>4. Transacciones por día · Motor 01</h2><p>Histograma del promedio de transacciones observado por lunes, martes, miércoles, jueves, viernes, sábado y domingo (últimas 8 semanas disponibles). No equivale a clientes únicos.</p></div><label class="traffic-toggle"><input id="weekdayDemandEnabled" type="checkbox" checked/> Aplicar patrón semanal al pedido</label></div><div class="traffic-chart" id="trafficChart"><p>Para visualizar las transacciones carga el Motor 01.</p></div><p class="formula-note" id="trafficExplanation">El uso promedio de piezas de la fuente seleccionada se distribuirá según el peso de las transacciones por día. El porcentaje global se aplica una sola vez, además de esta distribución.</p></section>
 <section class="data-section" id="transitSection">
 <div class="section-bar"><div><h2>4. Artículos en tránsito <span class="optional-label">Opcional</span></h2><p>Sube órdenes de proveedor en PDF o registra artículos pendientes de recibir. Se incorpora su fecha prevista: antes o el día de recepción, y también durante la cobertura hasta la siguiente entrega; el stock previo al conteo nunca se duplica.</p></div><button class="text-btn" id="toggleTransit" type="button">Mostrar tránsito ⌄</button></div>
 <div class="transit-content hidden" id="transitContent">
@@ -256,13 +283,13 @@
 <section class="view" id="view-pedido">
 <div class="section-bar"><div><h2>Propuesta de pedido</h2><p>Pedido para la fecha seleccionada. *Revisado indica revisión visual, no necesariamente conciliación validada.</p></div><div class="small-caption" id="tableCount"></div></div>
 <div class="supplier-selector"><label for="supplierFilter"><strong>Proveedor del pedido</strong><small>La propuesta y el Excel mostrarán solo los SAP de este proveedor. Verifica los días de entrega al cambiar de empresa.</small></label><select id="supplierFilter" aria-label="Proveedor del pedido"><option value="all">Todos los proveedores · consulta general</option><option value="lacteos">Comercializadora de Lacteos y Derivados SA de CV</option><option value="alsea">Distribuidora e Importadora Alsea SA de CV</option><option value="sirena">Cafe Sirena SA de CV</option></select><span class="supplier-counter" id="supplierCounter"></span></div><div class="filters"><div class="search-wrap"><span>⌕</span><input autocomplete="off" id="searchInput" placeholder="Buscar por SAP, artículo o ID de uso…" type="search"/></div><details class="multi-filter" id="familyMenu"><summary id="familyLabel">Todas las familias</summary><div class="multi-options" id="familyOptions"></div></details><details class="multi-filter" id="statusMenu"><summary id="statusLabel">Todos los estados</summary><div class="multi-options" id="statusOptions"><label><input type="checkbox" value="pedido"/>Con pedido sugerido</label><label><input type="checkbox" value="listo"/>Listos</label><label><input type="checkbox" value="pendiente"/>Requieren validación</label><label><input type="checkbox" value="revisado"/>Revisión terminada</label><label><input type="checkbox" value="manual"/>Sin consumo del motor</label></div></details></div>
-<div class="table-scroll order-scroll" id="orderScroll"><table class="data-table" id="mainTable"><thead><tr><th data-sort="sap">CÓDIGO SAP</th><th data-sort="name">ARTÍCULO</th><th data-sort="source">TIPO DE USO</th><th data-sort="stock" class="num">STOCK INICIAL</th><th data-sort="received" class="num">RECIBIDOS / TRASPASOS</th><th data-sort="inbound" class="num">EN TRÁNSITO</th><th data-sort="position" class="num">AL RECIBIR</th><th data-sort="daily" class="num">USO/DÍA AJUSTADO</th><th data-sort="coverage" class="num">COBERTURA</th><th data-sort="order" class="num">PEDIR</th><th data-sort="status">ESTADO</th><th>REVISIÓN</th><th></th></tr></thead><tbody id="mainBody"></tbody></table></div>
+<div class="table-scroll order-scroll" id="orderScroll"><table class="data-table" id="mainTable"><thead><tr><th data-sort="sap">CÓDIGO SAP</th><th data-sort="name">ARTÍCULO</th><th data-sort="source">TIPO DE USO</th><th data-sort="stock" class="num">STOCK INICIAL</th><th data-sort="received" class="num">RECIBIDOS / TRASPASOS</th><th data-sort="inbound" class="num">EN TRÁNSITO</th><th data-sort="position" class="num">AL RECIBIR</th><th data-sort="daily" class="num">USO/DÍA AJUSTADO</th><th data-sort="coverage" class="num">COBERTURA</th><th data-sort="order" class="num" title="Cantidad y unidad utilizada para calcular la propuesta">PEDIR · UNIDAD</th><th data-sort="status">ESTADO</th><th>REVISIÓN</th><th></th></tr></thead><tbody id="mainBody"></tbody></table></div>
 </section>
 <section class="view hidden" id="view-niveles"><div class="section-bar"><div><h2>Máximos y mínimos</h2><p>Mínimo = un día de seguridad; máximo = cobertura hasta la siguiente entrega + seguridad. Ambos calculados para la fecha de recepción.</p></div></div><div class="filters"><div class="search-wrap"><span>⌕</span><input id="levelSearch" placeholder="Buscar artículo o SAP…" type="search"/></div><select id="levelFilter"><option value="">Todas las familias</option></select></div><div class="table-scroll"><table class="data-table"><thead><tr><th>ARTÍCULO · SAP</th><th class="num">USO/DÍA</th><th class="num">MÍNIMO</th><th class="num">MÁXIMO</th><th class="num">STOCK</th><th class="num">DÍAS</th><th>REVISIÓN</th><th></th></tr></thead><tbody id="levelsBody"></tbody></table></div></section>
 <section class="view hidden" id="view-tendencia"><div class="section-bar"><div><h2>Evolución del consumo</h2><p>Uso ideal diario del Motor 02. La tendencia de ventas aparece como contexto, no como consumo de inventario.</p></div></div><div class="trend-panel"><div class="trend-select"><label>Artículo a analizar</label><select id="trendItemSelect"></select></div><div class="trend-metrics"><div><span>Promedio 7 días</span><strong id="trendRecent">—</strong></div><div><span>Promedio anterior</span><strong id="trendPrevious">—</strong></div><div><span>Variación</span><strong id="trendChange">—</strong></div><div><span>Días con registros</span><strong id="trendDays">—</strong></div></div><div class="chart-area" id="chartArea"><div class="empty-chart">Selecciona un artículo con historial de uso.</div></div><div class="trend-notes" id="trendNotes"></div></div><div class="section-bar chart-section"><div><h2>Contexto de operación</h2><p>Transacciones y actividad del Motor 01, más referencias de venta del Motor 03.</p></div></div><div class="context-grid"><div class="context-box"><span>Transacciones · último día disponible</span><strong id="lastTransactions">—</strong><small id="lastTransactionsDay"></small></div><div class="context-box"><span>Venta neta · último día disponible</span><strong id="lastSales">—</strong><small>Motor 01 · fuente de contexto</small></div><div class="context-box"><span>Renglones de productos · Motor 03</span><strong id="posLines">—</strong><small>Registros consolidados por producto y día</small></div></div></section>
 <section class="view hidden" id="view-conciliacion"><div class="section-bar"><div><h2>Conciliación de catálogos</h2><p>SAP del inventario ≠ IDArticulo del Motor 02. Confirma enlaces antes de hacer un pedido definitivo.</p></div><button class="btn ghost" id="bulkConfirm">✓ Confirmar coincidencias seguras</button></div><div class="notice">Se pueden consultar sugerencias por similitud de nombre, pero **no se equiparan códigos diferentes**. Las unidades de uso que no se puedan convertir requieren captura manual.</div><div class="table-scroll"><table class="data-table"><thead><tr><th>INVENTARIO SAP</th><th>SUGERENCIA DE USO</th><th class="num">CONFIANZA</th><th>ESTADO</th><th>ACCIÓN</th></tr></thead><tbody id="reconcileBody"></tbody></table></div></section>
-<section class="settings-wrap reset-zone" id="resetZone"><div class="section-bar compact"><div><h2>Administración de datos</h2><p>Las acciones eliminan únicamente el conjunto seleccionado, previa confirmación. Descarga antes un respaldo privado si lo necesitas.</p></div></div><div class="reset-actions"><button class="btn ghost" id="clearMotors">Borrar motores 01 / 02 / 03</button><button class="btn ghost" id="clearInventory">Borrar todos los artículos de inventario</button><button class="btn ghost" id="clearTransit">Borrar todo el stock en tránsito</button><button class="btn ghost" id="clearReceived">Borrar entradas ya recibidas</button><button class="btn ghost" id="clearTransfersFooter">Borrar transferencias entre almacenes</button><button class="btn ghost" id="clearUses">Borrar todos los usos por día (motor, alterno y manual)</button><button class="btn ghost" id="clearSupplement">Borrar solo uso alterno Excel</button><button class="btn danger" id="resetAllBtn">↺ Reiniciar todo</button></div></section>
-<footer class="footer">Pedidos WOE · Planificación local · Revisa cantidades y múltiplos antes de realizar el pedido en el sistema oficial. <span class="version-mark">v11.0.0</span></footer>
+<section class="settings-wrap reset-zone" id="resetZone"><div class="section-bar compact"><div><h2>Administración de datos</h2><p>Las acciones eliminan únicamente el conjunto seleccionado, previa confirmación. Descarga antes un respaldo privado si lo necesitas.</p></div></div><div class="reset-actions"><button class="btn ghost" id="clearMotors">Borrar motores 01 / 02 / 03</button><button class="btn ghost" id="clearInventory">Borrar todos los artículos de inventario</button><button class="btn ghost" id="clearTransit">Borrar todo el stock en tránsito</button><button class="btn ghost" id="clearReceived">Borrar entradas ya recibidas</button><button class="btn ghost" id="clearTransfersFooter">Borrar transferencias entre almacenes</button><button class="btn ghost" id="clearUses">Borrar todos los usos por día (motor, alterno y manual)</button><button class="btn ghost" id="clearSupplement">Borrar solo uso alterno Excel</button><button class="btn ghost" id="clearCostReport">Borrar Análisis Coste Producto</button><button class="btn danger" id="resetAllBtn">↺ Reiniciar todo</button></div></section>
+<footer class="footer">Pedidos WOE · Planificación local · Revisa cantidades y múltiplos antes de realizar el pedido en el sistema oficial. <span class="version-mark">v12.0.0</span></footer>
 </div>
 </main>
 </div>
@@ -290,7 +317,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 (function(root){
   'use strict';
   const DAY=86400000;
-  const DEFAULTS={deliveryWeekdays:[2,6],receiptDate:"",safetyDays:1,recentWeight:70,demandAdjustment:0,orderDateLocked:true,orderDate:"",weekdayDemandEnabled:true,supplierFilter:'all',transferWarehouse:'B016'};
+  const DEFAULTS={deliveryWeekdays:[2,6],receiptDate:"",safetyDays:1,recentWeight:70,demandAdjustment:0,orderDateLocked:true,orderDate:"",weekdayDemandEnabled:true,supplierFilter:'all',transferWarehouse:'B016',usageSourceMode:'motor',costPeriodFrom:'',costPeriodTo:''};
   const SUPPLIERS={
     lacteos:'Comercializadora de Lacteos y Derivados SA de CV',
     alsea:'Distribuidora e Importadora Alsea SA de CV',
@@ -503,10 +530,16 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const motorDaily=series.valid?Math.max(0,series.forecast):null;
     const alt=state.data.supplementaryUsage?.bySap?.[String(item.sap)]||null;
     const altAvailable=num(alt?.promedio,0)>0;
-    const useSupplement=!manual&&!(motorDaily>0)&&altAvailable;
+    const useSupplement=cfg.usageSourceMode!=='coste'&&!manual&&!(motorDaily>0)&&altAvailable;
     const altFactor=['PZA','UND'].includes(unit)?1:(useSupplement?unitFactor(unit,'PZA',item.name):null);
     const alternateDaily=useSupplement&&altFactor>0?Math.max(0,num(alt.promedio,0))*altFactor:null;
-    const baseDaily=manual?Math.max(0,num(o.manual,0)):(useSupplement?alternateDaily:motorDaily);
+    const costMode=cfg.usageSourceMode==='coste';
+    const report=state.data.costReport;
+    const costRow=costMode&&report?root.WOECostAnalysis.aggregate(report,cfg.costPeriodFrom,cfg.costPeriodTo,cfg.transferWarehouse||'B016').get(String(item.sap)):null;
+    // In cost mode, never silently revert to Motor 02: source choice is explicit.
+    const costFactor=costRow?unitFactor(unit,costRow.unit,item.name):null;
+    const costDaily=costRow&&costFactor>0?costRow.daily*costFactor:null;
+    const baseDaily=manual?Math.max(0,num(o.manual,0)):(costMode?costDaily:(useSupplement?alternateDaily:motorDaily));
     const adjustment=Math.max(-100,Math.min(300,num(cfg.demandAdjustment,0)));
     const daily=baseDaily===null?null:Math.max(0,baseDaily*(1+adjustment/100));
     const stats=weekdayStats(state.data.motor01?.sales||[]);
@@ -555,9 +588,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if(item.stockNeedsReview&&!o.stockVerified)reasons.push('Confirmar stock convertido desde el archivo original: '+String(item.sourceStockValue??'')+' '+String(item.sourceStockUnit||''));
     if(['KG','L'].includes(item.unit)&&!o.stockVerified)reasons.push('Validar conversión del stock original a '+unit);
     if(['KG','L'].includes(unit)&&item.unit!==unit&&!o.stockVerified)reasons.push('Validar cambio a '+unit);
-    if(daily===null)reasons.push(useSupplement?'Validar conversión del promedio del Excel alterno (PZA/día) a '+unit:(series.reason||'Capturar consumo diario'));
-    if(!manual&&!useSupplement&&linkId&&!o.confirmed)reasons.push('Confirmar artículo del Motor 02');
-    if(!manual&&!useSupplement&&series.valid&&series.daysObserved<3)reasons.push('Historial insuficiente: requiere validación');
+    if(daily===null)reasons.push(costMode?(!report?'Cargar Análisis Coste Producto':!costRow?'Sin usos para el SAP y periodo seleccionados':'Validar conversión de '+costRow.unit+' a '+unit+' desde Análisis Coste Producto'):(useSupplement?'Validar conversión del promedio del Excel alterno (PZA/día) a '+unit:(series.reason||'Capturar consumo diario')));
+    if(costMode&&!manual&&costRow?.missingReal>0)reasons.push('Uso real (columna X) ausente en '+costRow.missingReal+' día(s): se utilizó el ideal; validar fuente');
+    if(costMode&&!manual&&costRow&&costRow.coveredDays<costRow.periodDays)reasons.push('Historial incompleto: '+costRow.coveredDays+' de '+costRow.periodDays+' días; el promedio usa días cubiertos');
+    if(!costMode&&!manual&&!useSupplement&&linkId&&!o.confirmed)reasons.push('Confirmar artículo del Motor 02');
+    if(!costMode&&!manual&&!useSupplement&&series.valid&&series.daysObserved<3)reasons.push('Historial insuficiente: requiere validación');
     if(transit.pending.length)reasons.push(...transit.pending);
     if(receivedPending.length)reasons.push(...receivedPending);
     if(transferPending.length)reasons.push(...transferPending);
@@ -607,15 +642,15 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       order=Math.round(order*1e6)/1e6;
     }
     const ready=reasons.length===0,status=!ready?'pendiente':order>0?'pedido':'listo';
-    const source=manual?'manual':useSupplement?'excel-alterno':(linkId&&series.valid?'motor':'sin-historial');
+    const source=manual?'manual':costMode?(costDaily!==null?'analisis-coste':'sin-historial'):useSupplement?'excel-alterno':(linkId&&series.valid?'motor':'sin-historial');
     const reviewSignature=[supplier,unit,stock,baseDaily,adjustment,daily,weekdayAdjusted,JSON.stringify(stats.bins.map(x=>x.factor.toFixed(6))),
-      manualInbound,source,useSupplement?state.data.supplementaryUsage?.file:'',transit.qtyBefore,transit.qtyLater,JSON.stringify(transit.docDates),
+      manualInbound,source,useSupplement?state.data.supplementaryUsage?.file:'',costMode?report?.file:'',costMode?cfg.costPeriodFrom:'',costMode?cfg.costPeriodTo:'',costMode?costRow?.selected:'',transit.qtyBefore,transit.qtyLater,JSON.stringify(transit.docDates),
       JSON.stringify(received),JSON.stringify(transferRows),transferQty,transferPieces,num(o.projectedAdjustment,0),receipt,next,safety,multiple,order].join('|');
     const reviewed=!!(o.reviewed&&o.reviewSignature===reviewSignature);
     return {item,supplier,unit,override:o,linkId,baseDaily,adjustment,daily,stock,inbound,manualInbound,transit,
       receivedPieces,receivedActivePieces,receivedPending,transferPieces,transferQty,transferPending,position,min,max,coverage,order,status,source,ready,reasons,series,multiple,manual,receipt,next,elapsed,elapsedNow,
       coverageDays,required,risk:riskBefore||position!==null&&position<0,riskBefore,reviewSignature,reviewed,
-      weekdayAdjusted,weekdayStats:stats,consumptionBefore,periodDemand,safetyUse,orderDate:now,useSupplement,alternateDaily,alt};
+      weekdayAdjusted,weekdayStats:stats,costMode,costRow,costDaily,useCost:costMode&&!manual&&costDaily!==null,consumptionBefore,periodDemand,safetyUse,orderDate:now,useSupplement,alternateDaily,alt};
   }
 
   root.WOECore={DEFAULTS,SUPPLIERS,supplierForSap,n,num,norm,dayFromExcel,addDays,daysBetween,weekday,deliveryDates,nextDelivery,format,selectedUnit,stockFromPdf,unitFactor,indexUsage,getSeries,derive,round,transitFor,weekdayStats,orderDay,localToday};
@@ -1030,9 +1065,105 @@ root.WOEPdfInventory={parse,readSpans};
    return {rows:out,dates:[...dates].sort(),skipped,format:'compras-proveedor-xls'};
  }
 
- root.WOELegacyXLS={parse,sizeUnit,parsePurchases,inferPurchasePack};
+
+ function normalizeCostHeader(s){return String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/\s+/g,' ').trim();}
+ function parseCostDay(x){
+  const s=String(x??'').trim(),m=s.match(/^(\d{1,2})[-\/]([01]?\d)[-\/](20\d{2})$/);
+  if(m)return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+  const y=s.match(/^(20\d{2})(\d\d)(\d\d)$/);return y?`${y[1]}-${y[2]}-${y[3]}`:'';
+ }
+ async function parseAnalysisCoste(file){
+  const book=parseBIFF(readOle(await file.arrayBuffer()));
+  const sheet=book.sheets.find(s=>normalizeCostHeader(s.name)==='DATOS');
+  if(!sheet)throw Error('El análisis de costes debe contener una hoja llamada Datos.');
+  const lines=book.readSheet(sheet);
+  const header=lines.find(r=>{
+   const vals=new Set([...r.cells.values()].map(normalizeCostHeader));
+   return vals.has('COD. PRODUCTO')&&vals.has('U. IDEAL')&&vals.has('EXISTENCIAS')&&vals.has('FECHA');
+  });
+  if(!header)throw Error('No se encontraron las columnas Cod. Producto, Fecha, U. Ideal y Existencias en el reporte.');
+  const columns=new Map([...header.cells].map(([k,v])=>[normalizeCostHeader(v),k]));
+  const cell=(r,key)=>r.cells.get(columns.get(key));
+  const rows=[],dates=new Set(),warehouses=new Set(),saps=new Set();let skipped=0,explicitReal=0,explicitIdeal=0,fallbackIdeal=0;
+  for(const r of lines){if(r.number<=header.number)continue;
+   const sap=String(cell(r,'COD. PRODUCTO')??'').replace(/\.0$/,'').trim();
+   const date=parseCostDay(cell(r,'FECHA'));
+   if(!/^\d{5,8}$/.test(sap)||!date){skipped++;continue;}
+   const warehouse=String(cell(r,'ALMACEN')||'').trim().toUpperCase();
+   const unit=String(cell(r,'UD')||'PZA').trim().toUpperCase();
+   const name=String(cell(r,'PRODUCTO')||'').trim();
+   const qty=(v)=>v==null||String(v).trim()===''?null:(Number.isFinite(Number(v))?Number(v):null);
+   const idealWX=qty(cell(r,'USO IDEAL')); // W: uso ideal calculado por el reporte.
+   const idealFallback=qty(cell(r,'U. IDEAL')); // G: respaldo cuando W viene vacío.
+   const ideal=idealWX!==null?idealWX:idealFallback;
+   const real=qty(cell(r,'USO REAL')); // X: uso real; NUNCA reconstruir como si fuera registrado.
+   if(idealWX!==null)explicitIdeal++;else if(idealFallback!==null)fallbackIdeal++;
+   const stock=qty(cell(r,'EXISTENCIAS'));
+   const ent=qty(cell(r,'MOVENT')),sal=qty(cell(r,'MOVSAL'));
+   if(!name||stock===null||ideal===null){skipped++;continue;}
+   if(real!==null)explicitReal++;
+   rows.push({sap,date,warehouse,unit,name,ideal,real,stock,ent:ent??0,sal:sal??0});
+   dates.add(date);warehouses.add(warehouse);saps.add(sap);
+  }
+  if(!rows.length)throw Error('El reporte no contiene usos y existencias válidos en la hoja Datos.');
+  const sorted=[...dates].sort();
+  return {file:file.name,rows,from:sorted[0],to:sorted.at(-1),unique:saps.size,warehouses:[...warehouses].sort(),explicitReal,explicitIdeal,fallbackIdeal,skipped};
+ }
+
+ root.WOELegacyXLS={parse,sizeUnit,parsePurchases,inferPurchasePack,parseAnalysisCoste};
 })(typeof window!=='undefined'?window:globalThis);
 
+</script>
+<script>
+/* Coste analysis: W = Uso Ideal, X = Uso Real. G is a fallback only when W is empty. */
+(function(root){'use strict';
+ const DAY=86400000,ts=d=>Date.parse(d+'T00:00:00Z');
+ const add=(d,n)=>new Date(ts(d)+n*DAY).toISOString().slice(0,10);
+ const between=(a,b)=>Math.round((ts(b)-ts(a))/DAY);
+ let cacheFile=null,cacheKey='',cacheMap=null;
+ function aggregate(report,from,to,warehouse){
+  if(!report?.rows?.length||!from||!to||from>to)return new Map();
+  const key=[from,to,warehouse].join('|');if(report===cacheFile&&key===cacheKey&&cacheMap)return cacheMap;
+  const periodDays=between(from,to)+1;
+  const grouped=new Map();
+  for(const r of report.rows){if(String(r.warehouse).toUpperCase()!==String(warehouse).toUpperCase())continue;
+   if(!grouped.has(r.sap))grouped.set(r.sap,[]);grouped.get(r.sap).push(r);
+  }
+  const out=new Map();
+  for(const [sap,list] of grouped){
+   list.sort((a,b)=>a.date.localeCompare(b.date));
+   let ideal=0,real=0,selected=0,covered=0,missingReal=0,realDays=0,selectedRealDays=0,selectedIdealDays=0;
+   const issues=[],unit=list[0].unit;
+   for(let i=0;i<list.length;i++){
+    const row=list[i],prev=list[i-1];
+    if(row.unit!==unit){issues.push('Unidad distinta en el mismo SAP: verificar');continue;}
+    const start=prev?add(prev.date,1):row.date,end=row.date;
+    const duration=prev?between(prev.date,row.date):1;
+    if(duration<=0)continue;
+    const left=from>start?from:start,right=to<end?to:end;
+    if(left>right)continue;
+    const overlap=between(left,right)+1,ratio=overlap/duration;
+    const idealQty=Math.max(0,Number(row.ideal)||0),hasReal=row.real!==null&&row.real!==undefined&&Number.isFinite(Number(row.real));
+    const realQty=hasReal?Math.max(0,Number(row.real)):null;
+    ideal+=idealQty*ratio;
+    if(hasReal){real+=realQty*ratio;realDays+=overlap;}else missingReal+=overlap;
+    // Se usa el mayor entre ideal y real por intervalo. Un X vacío NO es cero.
+    const choice=hasReal?Math.max(idealQty,realQty):idealQty;
+    selected+=choice*ratio;
+    if(hasReal&&realQty>idealQty)selectedRealDays+=overlap;else selectedIdealDays+=overlap;
+    covered+=overlap;
+   }
+   if(covered===0)continue;
+   if(missingReal)issues.push('Uso Real (X) sin valor en '+missingReal+' día(s) cubierto(s): se usó Ideal, no una estimación');
+   if(covered<periodDays)issues.push('Historial incompleto: '+covered+' de '+periodDays+' días; promedio calculado sobre días cubiertos');
+   out.set(sap,{sap,unit,name:list[0].name,ideal,real:realDays?real:null,selected,daily:selected/covered,
+    periodDays,coveredDays:covered,missingReal,realDays,anomalies:0,explicit:realDays,reconstructed:0,issues,
+    selectedType:selectedRealDays?'real-o-ideal':'ideal',selectedRealDays,selectedIdealDays});
+  }
+  cacheFile=report;cacheKey=key;cacheMap=out;return out;
+ }
+ root.WOECostAnalysis={aggregate};
+})(window);
 </script>
 <script>
 /* Sugerencias por similitud de texto. No equipara SAP e IDArticulo por número. */
@@ -1127,7 +1258,7 @@ const Core=window.WOECore;
 const $=id=>document.getElementById(id);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MXN=x=>Core.format(x,2);
-const EMPTY=()=>({version:2,receivedDocs:[],storeId:'',storeName:'',inventoryGenerated:'',inventoryDate:'',inventoryFilename:'',inventory:[],motor01:{file:'',sales:[]},motor02:{file:'',asOf:'',articles:[],usage:[],usageCatalog:[]},motor03:{file:'',posCatalog:{},sales:[]},supplementaryUsage:{file:'',bySap:{},info:{}},transitDocs:[],transferDocs:[]});
+const EMPTY=()=>({version:2,receivedDocs:[],storeId:'',storeName:'',inventoryGenerated:'',inventoryDate:'',inventoryFilename:'',inventory:[],motor01:{file:'',sales:[]},motor02:{file:'',asOf:'',articles:[],usage:[],usageCatalog:[]},motor03:{file:'',posCatalog:{},sales:[]},supplementaryUsage:{file:'',bySap:{},info:{}},transitDocs:[],transferDocs:[],costReport:null});
 let state={data:EMPTY(),settings:{...Core.DEFAULTS},overrides:{},view:'pedido'};
 let usageIndex=new Map(), currentDetail=null, editingOptions=[], changed=false;
 let filter={search:'',family:new Set(),status:new Set(),familyTouched:false};
@@ -1144,7 +1275,7 @@ function scheduleSave(){changed=true;clearTimeout(scheduleSave._timer);scheduleS
 function restore(){try{const saved=JSON.parse(localStorage.getItem(LS)||'null');if(saved?.data?.inventory&&Array.isArray(saved.data.inventory)){
     state={...state,data:saved.data,settings:{...Core.DEFAULTS,...saved.settings},overrides:saved.overrides||{}};
     state.settings.safetyDays=Math.min(5,Math.max(0,Number(state.settings.safetyDays??1)));
-    state.data.receivedDocs=state.data.receivedDocs||[];state.data.transferDocs=state.data.transferDocs||[];state.data.supplementaryUsage=state.data.supplementaryUsage||{file:'',bySap:{},info:{}};
+    state.data.receivedDocs=state.data.receivedDocs||[];state.data.transferDocs=state.data.transferDocs||[];state.data.costReport=state.data.costReport||null;state.data.supplementaryUsage=state.data.supplementaryUsage||{file:'',bySap:{},info:{}};
     state.settings.demandAdjustment=Math.max(-100,Math.min(300,Number(state.settings.demandAdjustment)||0));
     if(!['all','lacteos','alsea','sirena'].includes(state.settings.supplierFilter))state.settings.supplierFilter='all';
   }}catch(e){console.warn('Sin sesión guardada',e);}reindex();}
@@ -1186,7 +1317,7 @@ function updateMultiLabels(){
  const total=state.data.inventory.filter(x=>state.settings.supplierFilter==='all'||Core.supplierForSap(x.sap)===state.settings.supplierFilter).map(x=>x.family);const n=new Set(total).size; $('familyLabel').textContent=!filter.familyTouched||filter.family.size===n?'Todas las familias':`${filter.family.size} de ${n} familias`;
  $('statusLabel').textContent=filter.status.size?`${filter.status.size} estado(s)`:'Todos los estados';
 }
-function filterByStatus(r,value){return value==='manual'?!r.linkId&&!r.manual&&!r.useSupplement:value==='pendiente'?!r.ready:value==='revisado'?r.reviewed:value==='pedido'?r.order>0:r.ready;}
+function filterByStatus(r,value){return value==='manual'?!r.linkId&&!r.manual&&!r.useSupplement&&!r.useCost:value==='pendiente'?!r.ready:value==='revisado'?r.reviewed:value==='pedido'?r.order>0:r.ready;}
 function populateTransitSelect(){
  const el=$('transitManualSap'),old=el.value;
  el.innerHTML='<option value="">Selecciona SAP...</option>'+state.data.inventory.map(x=>`<option value="${esc(x.sap)}">${esc(x.sap)} · ${esc(x.name)}</option>`).join('');
@@ -1362,6 +1493,17 @@ function renderCalendar(){
   $('recentWeight').value=state.settings.recentWeight;
   $('demandAdjustment').value=state.settings.demandAdjustment||0;$('demandAdjustmentRange').value=state.settings.demandAdjustment||0;
   $('supplierFilter').value=state.settings.supplierFilter||'all';
+  $('usageSourceMode').value=state.settings.usageSourceMode==='coste'?'coste':'motor';
+  $('costPeriodFrom').value=state.settings.costPeriodFrom||'';
+  $('costPeriodTo').value=state.settings.costPeriodTo||'';
+  const cr=state.data.costReport,selected=state.settings.usageSourceMode==='coste';
+  const days=Core.daysBetween(state.settings.costPeriodFrom||'',state.settings.costPeriodTo||'');
+  $('costPeriodDays').textContent=Number.isFinite(days)&&days>=0?`${days+1} días naturales seleccionados · Origen ${selected?'Análisis Coste Producto':'Motores'}`:'Elige un periodo válido (inicio ≤ fin).';
+  const aggregated=cr&&Number.isFinite(days)&&days>=0?window.WOECostAnalysis.aggregate(cr,state.settings.costPeriodFrom,state.settings.costPeriodTo,state.settings.transferWarehouse||'B016'):new Map();
+  const matched=state.data.inventory.filter(x=>aggregated.has(x.sap)).length;
+  $('costReportSummary').textContent=cr?`${cr.file} · ${cr.rows.length} registros, ${cr.unique} SAP · ${cr.from} a ${cr.to} · ${matched} SAP del inventario con registros en el periodo · Uso Real registrado en ${cr.explicitReal} filas${!cr.explicitReal?' (se estima con movimientos de existencias)':''}.`:'Sin Análisis Coste Producto cargado; los motores siguen disponibles.';
+  $('weightExplanation').style.display=selected?'none':'';
+
   const w=Number(state.settings.recentWeight);
   const s=(6*w/100+4*(100-w)/100).toLocaleString('es-MX',{minimumFractionDigits:0,maximumFractionDigits:2});
   $('weightExplanation').innerHTML=`<strong>¿Qué significa?</strong> La aplicación pondera <b>${w}%</b> del promedio de los últimos 7 días y <b>${100-w}%</b> del promedio de 28 días. A mayor porcentaje, más importancia tiene el consumo reciente. No modifica las capturas manuales.`;
@@ -1374,7 +1516,7 @@ function render(){
   sourceStatus();populateFamilies();renderCalendar();renderTransit();renderReceived();renderTransfers();renderTraffic();updateMultiLabels();$('onboarding').classList.toggle('hidden',haveData());
   $('exportBtn').disabled=!haveData();$('printBtn').disabled=!haveData();
   const provider=state.settings.supplierFilter||'all';
-  $('printMeta').textContent=`Proveedor: ${supplierName(provider)} · Inventario: ${state.data.inventoryDate||'pendiente'} · Recepción: ${state.settings.receiptDate||'pendiente'} · Siguiente: ${state.settings.receiptDate?Core.nextDelivery(state.settings.receiptDate,state.settings.deliveryWeekdays):'—'} · Seguridad: ${state.settings.safetyDays} d · Ajuste: ${state.settings.demandAdjustment||0}%`;
+  $('printMeta').textContent=`Proveedor: ${supplierName(provider)} · Inventario: ${state.data.inventoryDate||'pendiente'} · Recepción: ${state.settings.receiptDate||'pendiente'} · Siguiente: ${state.settings.receiptDate?Core.nextDelivery(state.settings.receiptDate,state.settings.deliveryWeekdays):'—'} · Seguridad: ${state.settings.safetyDays} d · Ajuste: ${state.settings.demandAdjustment||0}% · Fuente: ${state.settings.usageSourceMode==='coste'?'Análisis Coste Producto':'Motores'}`;
   const rows=selectedRows(allResults()),ready=rows.filter(x=>x.ready).length;
   $('supplierCounter').textContent=`${rows.length} artículo(s) de este proveedor`;
   $('statProducts').textContent=Core.format(rows.length,0);$('statReady').textContent=Core.format(ready,0);
@@ -1387,6 +1529,8 @@ function itemLabel(r){return `<strong class="product-name">${esc(r.item.name)}</
 function stockText(r){return r.stock===null?'<span class="cell-muted">Revisar</span>':`${Core.format(r.stock,3)} <small class="cell-muted">${esc(r.unit)}</small>`;}
 function sourceTag(r){
   if(r.manual)return '<span class="usage-tag manual">Manual</span>';
+  if(r.useCost)return `<span class="usage-tag coste" title="Mayor entre uso ideal W (o G como respaldo) y uso real X disponible, por intervalo">Coste ${esc(r.costRow?.selectedType==='real-o-ideal'?'· Mayor real/ideal':'· Ideal')}</span>`;
+  if(r.costMode)return '<span class="usage-tag manual">Coste · Revisar</span>';
   if(r.useSupplement)return '<span class="usage-tag alt" title="Promedio cargado por SAP desde Excel alterno; se usa solo cuando Motor 02 está vacío o en cero">Excel alterno</span>';
   if(r.linkId&&r.series.valid&&r.override.confirmed)return '<span class="usage-tag">Motor 02</span>';
   if(r.linkId&&r.series.valid)return '<span class="usage-tag suggested">Sugerido</span>';
@@ -1413,7 +1557,15 @@ function renderTable(rows){const q=$('searchInput').value||'';const holder=$('or
  document.querySelectorAll('#mainTable th[data-sort]').forEach(th=>th.setAttribute('aria-sort',th.dataset.sort===tableSort.key?(tableSort.dir==='asc'?'ascending':'descending'):'none'));
  $('mainBody').innerHTML=display.map(r=>{
   const provisional=r.order!==null&&r.order>0&&!r.ready;
-  const request=r.order===null?'<span class="cell-muted">—</span>':r.order>0?`<span class="${provisional?'order-provisional':''}"><b>${Core.format(r.order,3)} ${esc(r.unit)}</b>${provisional?'<small>Por validar</small>':''}</span>`:'0';
+  // Mostrar SIEMPRE la unidad de cálculo, también cuando la cantidad sugerida es cero.
+  // Si el stock o la fuente de consumo tienen otra unidad, señalar la equivalencia sin inventar piezas.
+  const sourceUnit=r.useCost?r.costRow?.unit:(r.useSupplement?'PZA':null);
+  const stockUnit=String(r.item.sourceStockUnit||r.item.unit||'').toUpperCase();
+  const labelUnit=String(r.unit||'PZA').toUpperCase();
+  const differs=(sourceUnit&&sourceUnit!==labelUnit)||(stockUnit&&stockUnit!==labelUnit);
+  const unitInfo=`Pedido expresado en ${labelUnit}. Stock original: ${stockUnit||'sin indicar'}; uso origen: ${sourceUnit||'fuente seleccionada'}. ${differs?'Comprueba la equivalencia de unidades antes de confirmar el pedido.':'Stock y uso ya normalizados a la unidad de cálculo.'}`;
+  const unitBadge=`<small class="pedido-unit" title="${esc(unitInfo)}">${esc(labelUnit)}${differs?' · conversión':''}</small>`;
+  const request=r.order===null?`<span class="cell-muted" title="${esc(unitInfo)}">— ${esc(labelUnit)} · validar</span>`:r.order>0?`<span class="${provisional?'order-provisional':''}" title="${esc(unitInfo)}"><b>${Core.format(r.order,3)}</b> ${unitBadge}${provisional?'<small>Por validar</small>':''}</span>`:`<span title="${esc(unitInfo)}"><b>0</b> ${unitBadge}</span>`;
   const reviewControl=`<button type="button" class="review-btn ${r.reviewed?'done':''}" data-review="${esc(r.item.sap)}" title="Revisión visual del artículo; no confirma automáticamente un pedido ni reemplaza las validaciones técnicas.">${r.reviewed?'✓ Revisado':'○ Revisar'}</button>`;
   const activePieces=r.transit.activePieces||0,allPieces=r.transit.pieces||0;
   let inboundText=activePieces>0?`<span class="inbound-count">+${Core.format(activePieces,3)} PZA</span><span class="inbound-detail">${r.transit.beforePieces>0?Core.format(r.transit.beforePieces,3)+' al recibir':''}${r.transit.laterPieces>0?' · '+Core.format(r.transit.laterPieces,3)+' posterior':''}</span>`:allPieces>0?`<span class="inbound-warn">${Core.format(allPieces,3)} PZA fuera de periodo</span>`:'<span class="inbound-none">—</span>';
@@ -1894,9 +2046,9 @@ async function exportXlsx(){if(!haveData()){toast('Primero carga el inventario.'
     const heading=['PEDIDO WOE · '+(state.data.storeName||'Tienda'),'Fecha del pedido: '+date];
     const sheet1=[heading,['Proveedor: '+supplierName(chosen)],
       ['Recepción: '+(state.settings.receiptDate||'sin elegir')+' · Próxima entrega: '+Core.nextDelivery(state.settings.receiptDate||date,state.settings.deliveryWeekdays)],
-      ['Conteo: '+state.data.inventoryDate+' · Seguridad: '+Math.max(0,Number(state.settings.safetyDays??1))+' día(s) · Variación de demanda: '+(state.settings.demandAdjustment||0)+'%. Validar SAP, stock, múltiplos y fechas de tránsito.'],
+      ['Conteo: '+state.data.inventoryDate+' · Fuente: '+(state.settings.usageSourceMode==='coste'?'Análisis Coste Producto ('+state.settings.costPeriodFrom+' a '+state.settings.costPeriodTo+')':'Motores')+' · Seguridad: '+Math.max(0,Number(state.settings.safetyDays??1))+' día(s) · Variación de demanda: '+(state.settings.demandAdjustment||0)+'%. Validar SAP, stock, múltiplos y fechas de tránsito.'],
       ['Proveedor','SAP','Producto','Familia','Unidad de pedido','Stock inicial','Entradas recibidas (PZA)','En tránsito PZA del horizonte','Tránsito hasta recepción PZA','Tránsito posterior PZA','Stock proyectado a recibir','Consumo base por día','Consumo ajustado por día','Seguridad (días)','Necesario al final de cobertura','Cantidad a solicitar','Múltiplo de compra','Origen','Revisión visual','Nota']];
-    for(const r of rows.filter(x=>x.ready&&x.order>0))sheet1.push([supplierName(r.supplier),r.item.sap,r.item.name,r.item.family,r.unit,r.stock,r.receivedActivePieces,r.transit.activePieces,r.transit.beforePieces,r.transit.laterPieces,r.position,r.baseDaily,r.daily,Math.max(0,Number(state.settings.safetyDays??1)),r.required,r.order,r.multiple,r.source==='manual'?'Manual':r.source==='excel-alterno'?'Excel alterno':'Motor 02',r.reviewed?'Sí':'No',r.override.note||'']);
+    for(const r of rows.filter(x=>x.ready&&x.order>0))sheet1.push([supplierName(r.supplier),r.item.sap,r.item.name,r.item.family,r.unit,r.stock,r.receivedActivePieces,r.transit.activePieces,r.transit.beforePieces,r.transit.laterPieces,r.position,r.baseDaily,r.daily,Math.max(0,Number(state.settings.safetyDays??1)),r.required,r.order,r.multiple,r.source==='manual'?'Manual':r.source==='analisis-coste'?'Análisis Coste Producto':r.source==='excel-alterno'?'Excel alterno':'Motor 02',r.reviewed?'Sí':'No',r.override.note||'']);
     const sheet2=[['Proveedor','SAP','Producto','Familia','Stock inicial','Unidad','Uso diario base','Variación global (%)','Uso diario ajustado','Mínimo','Máximo','Cobertura días','Tránsito total PZA','Tránsito horizonte PZA','Stock a recepción','Fecha de recepción','Próxima entrega','Pedido (puede ser provisional)','Estado','Revisión','Motivo pendiente']];
     const sheet3=[['Proveedor','SAP','Producto','Fecha','Uso de Motor 02 (sin ajuste global)','Unidad','Origen','ID de uso']];
     const sheet4=[['Proveedor','SAP','Producto','Cantidad provisional','Razón pendiente','Revisión','ID uso propuesto','Confianza nombre']];
@@ -1921,7 +2073,9 @@ async function exportXlsx(){if(!haveData()){toast('Primero carga el inventario.'
        const applied=t.status==='CONFIRMADO'&&t.date>state.data.inventoryDate&&t.date<=date&&(t.origin===store||t.destination===store)&&t.pieces!==null&&state.data.inventory.some(i=>i.sap===t.sap);
        transferSheet.push([t.date,t.sap,t.name,t.origin,t.destination,t.operation,'Confirmado',t.qty,t.unit,t.pieces,applied?'Sí':'No',t.confidence||'']);}
      const trafficSheet=[['Día','Transacciones promedio','Días observados','Factor día','Aplicado a proyección'],...([1,2,3,4,5,6,0].map(i=>[weekdays[i],traffic.bins[i].avg,traffic.bins[i].count,traffic.bins[i].factor,traffic.enabled&&state.settings.weekdayDemandEnabled?'Sí':'No']))];
-    const blob=await createXlsx([{name:'Pedido WOE',rows:sheet1},{name:'Pendientes',rows:sheet4},{name:'En Transito',rows:transitSheet},{name:'Recibidos',rows:receivedSheet},{name:'Traspasos',rows:transferSheet},{name:'Transacciones Dia',rows:trafficSheet}]);
+    const costRows=[['SAP','Artículo','Unidad origen','Periodo inicio','Periodo fin','Días seleccionados','Días cubiertos','Uso ideal en periodo','Uso real X registrado','Mayor uso en periodo','Promedio diario (unidad origen)','Origen mayor','Intervalos pendientes']];
+    if(state.data.costReport){const agg=window.WOECostAnalysis.aggregate(state.data.costReport,state.settings.costPeriodFrom,state.settings.costPeriodTo,state.settings.transferWarehouse||'B016');for(const v of agg.values()){if(chosen!=='all'&&Core.supplierForSap(v.sap)!==chosen)continue;costRows.push([v.sap,v.name,v.unit,state.settings.costPeriodFrom,state.settings.costPeriodTo,v.periodDays,v.coveredDays,v.ideal,v.real,v.selected,v.daily,v.selectedType,v.issues.join('; ')]);}}
+    const blob=await createXlsx([{name:'Pedido WOE',rows:sheet1},{name:'Pendientes',rows:sheet4},{name:'En Transito',rows:transitSheet},{name:'Recibidos',rows:receivedSheet},{name:'Traspasos',rows:transferSheet},{name:'Transacciones Dia',rows:trafficSheet},{name:'Analisis Consumos',rows:costRows}]);
     downloadBlob(blob,`Pedido_WOE_${chosen==='all'?'TODOS':chosen.toUpperCase()}_${state.data.storeId||'Tienda'}_${date}.xlsx`);
     toast('Excel creado para '+supplierName(chosen)+'. Solo las cantidades validadas aparecen en Pedido WOE; revisa Pendientes.');
   }catch(e){console.error(e);toast('No se pudo exportar: '+e.message);}finally{$('exportBtn').disabled=false;}
@@ -1995,6 +2149,26 @@ function init(){restore();render();$('transitManualDate').value=todayLocal();
     await new Promise(resolve=>setTimeout(resolve,40));
     try{await uploadMotor(id,f);}catch(err){console.error(err);sourceStatus();toast('Motor '+id+': '+err.message);}e.target.value='';});
   $('invInput').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{await uploadInventory(f);}catch(err){console.error(err);toast('Inventario: '+err.message);}e.target.value='';});
+  $('costAnalysisInput').addEventListener('change',async e=>{
+    const f=e.target.files?.[0];if(!f)return;
+    const label=document.querySelector('.cost-upload');label.style.opacity='.5';
+    try{
+      const result=await window.WOELegacyXLS.parseAnalysisCoste(f);
+      const from=Core.addDays(result.to,-27);
+      state.data.costReport=result;
+      state.settings.costPeriodFrom=from<result.from?result.from:from;
+      state.settings.costPeriodTo=result.to;
+      state.settings.usageSourceMode='coste';
+      scheduleSave();render();toast(`Análisis cargado: ${result.unique} SAP · ${result.from} a ${result.to}.`);
+    }catch(error){console.error(error);toast('Análisis Coste Producto: '+error.message);}
+    finally{label.style.opacity='';e.target.value='';}
+  });
+  $('usageSourceMode').addEventListener('change',e=>{state.settings.usageSourceMode=e.target.value==='coste'?'coste':'motor';scheduleSave();render();});
+  for(const id of ['costPeriodFrom','costPeriodTo'])$(id).addEventListener('change',()=>{
+    const start=$('costPeriodFrom').value,end=$('costPeriodTo').value;
+    if(start&&end&&start>end){toast('La fecha inicial no puede ser posterior a la fecha final.');render();return;}
+    state.settings.costPeriodFrom=start;state.settings.costPeriodTo=end;scheduleSave();render();
+  });
   $('supplementBtn').addEventListener('click',()=>{$('supplementInput').click();});
   $('supplementInput').addEventListener('change',async e=>{
     const f=e.target.files?.[0];if(!f)return;
@@ -2030,7 +2204,7 @@ function init(){restore();render();$('transitManualDate').value=todayLocal();
   $('receivedBatchDate').addEventListener('change',()=>{if(pendingPurchaseReceived)toast('Cambió la fecha; vuelve a cargar ComprasProveedor para confirmar la nueva fecha.');});
   $('resetConfigBtn').addEventListener('click',()=>{state.settings={...Core.DEFAULTS,deliveryWeekdays:[...Core.DEFAULTS.deliveryWeekdays],supplierFilter:state.settings.supplierFilter};scheduleSave();render();toast('Calendario restablecido.');});
   function doClear(kind){
-    const options={motors:'¿Borrar los tres motores? Se conservarán inventario, tránsito, recibidos y consumos manuales.',inventory:'¿Borrar TODOS los artículos y stocks del inventario? Los motores y documentos de tránsito se conservarán.',transit:'¿Borrar todos los pedidos en tránsito?',transfers:'¿Borrar todos los traspasos entre almacenes?',supplement:'¿Borrar únicamente el Excel alterno de usos diarios? Los motores y usos manuales se conservarán.',received:'¿Borrar todas las entradas ya recibidas?',uses:'¿Borrar TODOS los usos diarios? Se eliminará el historial del Motor 02 y los consumos capturados manualmente; vuelve a importar el Motor 02 para restaurarlos.',all:'¿BORRAR TODO? Se eliminarán todos los datos y configuraciones guardados en este navegador.'};
+    const options={motors:'¿Borrar los tres motores? Se conservarán inventario, tránsito, recibidos y consumos manuales.',inventory:'¿Borrar TODOS los artículos y stocks del inventario? Los motores y documentos de tránsito se conservarán.',transit:'¿Borrar todos los pedidos en tránsito?',transfers:'¿Borrar todos los traspasos entre almacenes?',supplement:'¿Borrar únicamente el Excel alterno de usos diarios? Los motores y usos manuales se conservarán.',cost:'¿Borrar Análisis Coste Producto? Volverás al Motor 02 como fuente de consumo, sin eliminar inventario ni motores.',received:'¿Borrar todas las entradas ya recibidas?',uses:'¿Borrar TODOS los usos diarios? Se eliminará el historial del Motor 02 y los consumos capturados manualmente; vuelve a importar el Motor 02 para restaurarlos.',all:'¿BORRAR TODO? Se eliminarán todos los datos y configuraciones guardados en este navegador.'};
     if(!confirm(options[kind]))return;
     discardPurchasePreview();
     if(kind==='all'){
@@ -2046,10 +2220,11 @@ function init(){restore();render();$('transitManualDate').value=todayLocal();
     else if(kind==='received'){state.data.receivedDocs=[];}
     else if(kind==='transfers'){state.data.transferDocs=[];}
     else if(kind==='supplement'){state.data.supplementaryUsage={file:'',bySap:{},info:{}};}
-    else if(kind==='uses'){state.data.supplementaryUsage={file:'',bySap:{},info:{}};state.data.motor02={...state.data.motor02,asOf:'',file:'',usage:[]};for(const o of Object.values(state.overrides)){delete o.manual;delete o.reviewed;delete o.reviewSignature;}}
+    else if(kind==='cost'){state.data.costReport=null;state.settings.usageSourceMode='motor';state.settings.costPeriodFrom='';state.settings.costPeriodTo='';}
+    else if(kind==='uses'){state.data.costReport=null;state.settings.usageSourceMode='motor';state.data.supplementaryUsage={file:'',bySap:{},info:{}};state.data.motor02={...state.data.motor02,asOf:'',file:'',usage:[]};for(const o of Object.values(state.overrides)){delete o.manual;delete o.reviewed;delete o.reviewSignature;}}
     reindex();scheduleSave();render();switchView('pedido');toast('Datos eliminados: '+kind+'.');
   }
-  for(const [id,kind] of [['clearMotors','motors'],['clearInventory','inventory'],['clearTransit','transit'],['clearReceived','received'],['clearUses','uses'],['clearSupplement','supplement'],['resetAllBtn','all']])$(id).addEventListener('click',()=>doClear(kind));
+  for(const [id,kind] of [['clearMotors','motors'],['clearInventory','inventory'],['clearTransit','transit'],['clearReceived','received'],['clearUses','uses'],['clearSupplement','supplement'],['clearCostReport','cost'],['resetAllBtn','all']])$(id).addEventListener('click',()=>doClear(kind));
   document.querySelectorAll('#deliveryDays input').forEach(box=>box.addEventListener('change',()=>{
     state.settings.deliveryWeekdays=[...document.querySelectorAll('#deliveryDays input:checked')].map(x=>Number(x.value));
     state.settings.receiptDate='';scheduleSave();render();
