@@ -1,41 +1,31 @@
-# Pedidos WOE · versión 15.4.1
+# Pedidos WOE · v15.5.0 — Compatible con todas las tiendas y almacenes
 
-Aplicación local de preparación de pedidos compatible con **GitHub Pages**. El navegador procesa el inventario, los motores y los movimientos de stock. La aplicación no envía pedidos al sistema WOE oficial.
+Aplicación estática para **GitHub Pages**, sin servidor. El navegador procesa localmente los archivos; no envía pedidos al sistema WOE oficial.
 
-## Actualización desde v15.2.0
+## Configurar la ubicación
 
-Reemplaza `index.html` por el de esta versión. No se han cambiado los cálculos de stock, consumos ni propuestas de pedido. La plantilla de usos alternos **ya no se publica como un Excel genérico**: la aplicación la crea al momento de descargarla, con los artículos del inventario cargado en esa sesión. Por lo tanto, no es necesario subir `Plantilla_Usos_Alternos_WOE.xlsx` a GitHub; puedes quitar el archivo estático antiguo del repositorio para evitar confusiones.
+1. Abre **Espacio de trabajo → Ubicación**. Hay tres identificadores diferentes: **Código de tienda/sucursal** (por ejemplo, 2886), **Almacén físico** (por ejemplo, B009) e **ID de tienda del Motor 01/02** (que puede ser distinto). No son intercambiables.
+2. Si cargas `ReporteInventario_NP....xls`, la aplicación toma el almacén y centro que realmente están escritos en sus datos, además del identificador de sucursal sugerido por el nombre del reporte. Si cargas un formato sin almacén, especifica el correcto en **Ubicación**.
+3. En **Análisis Coste Producto**, la hoja oculta `Datos` contiene el campo `Almacen`: si solo contiene un almacén, se reconoce automáticamente. El uso ideal procede de `U. Ideal` (columna G) como respaldo cuando `Uso Ideal` (columna W) está vacío. El `Uso Real` de la columna X no se inventa cuando faltan datos.
+4. En los motores, se aplica únicamente el **ID de tienda** seleccionado. El Motor 02 puede contener datos de varias tiendas: la aplicación pide elegir una cuando todavía no se conoce el ID, excluyendo los demás registros. El Motor 01 puede cargarse antes o después del Motor 02.
+5. Los traspasos `Confirmado` aplican solo si su almacén de origen o destino es el almacén activo. Un archivo de compras o mermas con código de tienda en su nombre se valida frente a la sucursal activa cuando puede identificarse.
+6. Si vas a utilizar otra tienda con inventario distinto, pulsa **Comenzar en otra tienda / almacén** desde Ubicación. Esta acción limpia la sesión actual: guarda antes cualquier respaldo privado que necesites. Al reemplazar un inventario de otro almacén, la herramienta también impide mezclar motores y movimientos anteriores.
 
-El archivo `JSZip-LICENSE.md` incluye la licencia de la biblioteca integrada. `Guia_Pedidos_WOE_v15_4_1.html` es una copia independiente de las instrucciones y también está accesible desde **Ayuda** en la aplicación.
+## Archivo nuevo 2886 y archivo anterior 2893
 
-## Nuevo formato dinámico de usos alternos
+- `AnalisisCosteProducto_MX_2886 (1).xls`: almacén B009, 366 SAP, del 08/11/2026 al 06/12/2026.
+- `AnalisisCosteProducto_MX_2893 (1)(1).xls`: almacén B016, 340 SAP, de noviembre de 2026.
 
-1. Carga **Inventario / Stock inicial** desde **Espacio de trabajo → Inventario y motores** (PDF, XLS, XLSX, XLSM o CSV en los formatos que ya reconoce la aplicación).
-2. Abre **Ayuda → Generar Excel con mis SAP**. También puedes pulsar **Descargar formato con mis SAP** dentro de **Espacio de trabajo → Inventario y motores**. Antes de cargar el stock, ambos botones están desactivados.
-3. El archivo descargado contiene una sola hoja, **Usos alternos**, con **un renglón por SAP del inventario**. Se precargan `SAP`, `Producto` y `Unidad base`; la columna `Uso diario` se deja **en blanco para la captura del gerente**.
-4. Escribe únicamente números iguales o mayores que cero en **Uso diario**, en unidades por día según la columna **Unidad base** (PZA, UND, KG o L). Los vacíos y ceros no aportan un consumo positivo. Guarda el libro en formato `.xlsx`.
-5. Carga el libro terminado desde **Espacio de trabajo → Inventario y motores → Cargar usos alternos**.
-6. La aplicación relaciona los artículos exclusivamente mediante SAP. La precedencia continúa siendo **captura manual de artículo → Motor 02 positivo → Excel alterno**. Cuando se utiliza como fuente **Análisis Coste Producto**, la selección de fuente es explícita y este Excel no reemplaza ese análisis.
+El sistema selecciona su almacén físico y calcula los promedios por SAP en el periodo seleccionado. Un inventario de B016 no se mezcla silenciosamente con los consumos de B009. Si el inventario no incluye su almacén, verifica explícitamente la ubicación antes de generar el pedido.
 
-### Compatibilidad y seguridad
+## Uso de la aplicación
 
-- Los Excel de la versión anterior con columnas `DIA`, `SAP`, `Producto` y `Promedio` siguen siendo compatibles. Si no proporcionan unidad, se asume **PZA por día**.
-- El nuevo Excel permite indicar la unidad. Si el cálculo trabaja en piezas y el uso está en KG o L, la aplicación convierte **solo cuando la equivalencia del producto es identificable**; de lo contrario requiere validar la unidad.
-- Los promedios repetidos no se suman. Si el mismo SAP aparece con promedios o unidades contradictorias, se excluye hasta resolver el conflicto.
-- **No publiques el Excel generado desde tu inventario real en un repositorio público.** Contiene la lista de artículos de tu tienda; debe cargarse localmente desde el navegador.
+Carga inventario PDF/XLS/XLSX/XLSM/CSV, Motor 01 para transacciones y Motor 02 para consumo o Análisis Coste Producto como fuente alternativa. Configura días de operación, entregas, seguridad, ajustes y filtros. Los recibidos, tránsitos, traspasos y mermas son opcionales; se aplican según sus fechas. Las columnas del pedido muestran unidades para revisar conversiones y múltiplos antes de enviarlo oficialmente.
 
-## Otras funciones conservadas
+La plantilla de usos alternos se genera desde **Ayuda → Generar Excel con mis SAP** cuando hay inventario cargado. No es necesario publicar ninguna plantilla con inventario real en un repositorio público.
 
-- Calendario de entregas y días de operación, días de seguridad decimales, variación global y transacciones manuales o Motor 01.
-- Motor 02 o Análisis Coste Producto como fuente de consumo, con priorización de registros manuales.
-- Inventario inicial en diferentes formatos, artículos recibidos, tránsito, traspasos confirmados y mermas fechadas.
-- Filtro por proveedor y familias, revisión, doble clic sobre artículo para editar y exportación Excel.
-- Encabezado fijo, modo oscuro y centro de Ayuda.
+## Publicación
 
-## Verificación recomendada
+Publica `index.html` en la raíz de GitHub Pages. `JSZip-LICENSE.md` contiene la licencia del lector de Excel integrado. `Guia_Pedidos_WOE_v15_5.html` es una guía legible independiente. Los motores pueden permanecer publicados con las rutas configuradas desde Ayuda; nunca publiques inventarios reales ni datos sensibles en un repositorio público.
 
-Carga primero un inventario real, descarga el nuevo formato y comprueba que coincidan el número de SAP y sus nombres. Escribe una tasa positiva en un artículo sin uso válido de Motor 02 y vuelve a cargar el archivo. Confirma que la etiqueta del artículo pase a **Excel alterno** y que la propuesta cambie. Revisa conversiones y múltiplos antes de enviar el pedido oficial.
-
-## Ajuste de activación de escenas
-
-Se han corregido los atajos de teclado internos sin modificar las instrucciones de uso ni la lógica de pedidos.
+Si reemplazas la versión anterior, presiona Ctrl + F5 después de que GitHub Pages publique el cambio. Realiza un pedido de prueba antes de utilizar recomendaciones operativas.
