@@ -311,14 +311,15 @@ html[data-woe-theme=dark] .woe-help-dialog{background:#1a2824;color:#e8faee}html
 .woe-princess-word{font-size:clamp(38px,7.5vw,85px);font-family:Georgia,serif;font-weight:bold;color:#fff3d7;text-shadow:0 0 18px #cbaaee,0 0 45px #ffb5e4;letter-spacing:.045em;animation:woe-word 3.5s ease both}
 .twinkle{position:absolute;left:var(--x);top:var(--y);font-size:var(--sz);color:#fff8c6;filter:drop-shadow(0 0 8px #ffeaa1);animation:woe-twinkle var(--duration) ease-in-out infinite alternate}
 @keyframes woe-princess-intro{0%{opacity:0}12%,80%{opacity:1}100%{opacity:0}}@keyframes woe-word{0%{transform:scale(.65);opacity:0}25%,75%{transform:scale(1);opacity:1}100%{transform:scale(1.07);opacity:0}}@keyframes woe-twinkle{0%{opacity:.15;transform:scale(.55) rotate(0deg)}100%{opacity:1;transform:scale(1.28) rotate(45deg)}}
-.woe-piano-scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;background:radial-gradient(ellipse at 50% 38%,#392360dd,#091323f5 68%);animation:woe-fade-scene 5.3s ease both}
-.woe-piano-head{font-family:monospace;font-size:clamp(20px,4.2vw,48px);font-weight:900;color:#cef8ff;letter-spacing:.17em;text-shadow:4px 4px 0 #643990,0 0 18px #52dafb}
-.woe-piano-sub{font:700 11px/1.6 monospace;color:#aabdd9;letter-spacing:.3em;text-align:center}
-.woe-piano-keys{display:flex;width:min(680px,85vw);height:clamp(90px,18vw,156px);padding:9px;background:#151b3c;border:5px solid #5f5aae;box-shadow:0 12px 0 #171633,0 0 42px #656ee766;border-radius:4px}
-.woe-key{flex:1;background:linear-gradient(#fbfcff,#adb5e6);border:2px solid #34375a;border-radius:0 0 7px 7px;animation:woe-key-pulse 1.15s steps(1,end) infinite;animation-delay:calc(var(--k)*-0.17s)}
-.woe-key:nth-child(2n){background:linear-gradient(#2a3160,#12172d);height:70%;margin:0 -8px;z-index:1;border-color:#7683c8}
-.woe-piano-bars{height:45px;display:flex;align-items:end;gap:9px}.woe-piano-bars i{display:block;width:14px;height:24px;background:#61e9e0;box-shadow:0 0 12px #47e6f5;animation:woe-bar .6s steps(2,end) infinite alternate;animation-delay:calc(var(--i)*-.11s)}
-@keyframes woe-key-pulse{0%,74%{filter:brightness(1)}75%,99%{filter:brightness(.65)}}@keyframes woe-bar{to{height:8px;background:#a473eb}}@keyframes woe-fade-scene{0%,100%{opacity:0}10%,88%{opacity:1}}
+.woe-piano-scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:19px;background:radial-gradient(ellipse at 50% 40%,#482e21ee,#100f13f8 72%);animation:woe-fade-scene 15s ease both}
+.woe-piano-scene::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 70%,#d6ab6540,transparent 42%);opacity:.7}
+.woe-piano-head{z-index:1;font-family:Georgia,serif;font-size:clamp(27px,4.8vw,57px);font-weight:750;color:#fff1d2;letter-spacing:.1em;text-shadow:0 0 28px #edca8c66,0 5px 16px #000}
+.woe-piano-sub{z-index:1;font:650 11px/1.8 system-ui;color:#ebd7b1;letter-spacing:.16em;text-align:center}
+.woe-piano-keys{z-index:1;display:flex;width:min(700px,91vw);height:clamp(100px,19vw,172px);padding:9px;background:linear-gradient(#38302b,#141214);border:5px solid #5c4836;box-shadow:0 15px 0 #120e0b,0 0 45px #c9a57548;border-radius:6px}
+.woe-key{flex:1;background:linear-gradient(#fffefa,#e5dcc8);border:1px solid #3d352e;border-radius:0 0 7px 7px;box-shadow:inset 0 -8px 7px #b6a78b55;transition:background .09s,transform .09s}
+.woe-key:nth-child(2n){background:linear-gradient(#383333,#080808);height:70%;margin:0 -8px;z-index:1;border-color:#111} .woe-key.woe-key-active{background:linear-gradient(#ffe2a1,#c8a66c);transform:translateY(3px)}
+.woe-piano-bars{z-index:1;height:45px;display:flex;align-items:end;gap:9px}.woe-piano-bars i{display:block;width:14px;height:24px;background:#d9b77f;box-shadow:0 0 12px #cba16d;animation:woe-bar .6s steps(2,end) infinite alternate;animation-delay:calc(var(--i)*-.11s)}
+@keyframes woe-key-pulse{0%,74%{filter:brightness(1)}75%,99%{filter:brightness(.65)}}@keyframes woe-bar{to{height:8px;background:#9b6e42}}@keyframes woe-fade-scene{0%,100%{opacity:0}10%,88%{opacity:1}}
 .woe-smi-scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 46%,#8d633044,#0d0f0cf5 65%);animation:woe-fade-scene 6.4s ease both}
 .woe-smi-ring{position:absolute;width:min(74vw,560px);height:min(74vw,560px);border:2px solid #b89c6366;border-radius:50%;box-shadow:0 0 0 24px #bc955215,0 0 0 49px #bc95520d;animation:woe-ring-breathe 1.5s ease-in-out infinite alternate}
 .woe-smi-scene>svg{width:min(170px,32vw);height:auto;fill:none;stroke:#d6b16e;stroke-width:4;filter:drop-shadow(0 0 14px #bd904e77);animation:woe-shell-tilt 2s ease-in-out infinite alternate}
@@ -439,7 +440,7 @@ html[data-woe-theme=dark] .woe-help-dialog{background:#1a2824;color:#e8faee}html
 <section class="view hidden" id="view-tendencia"><div class="section-bar"><div><h2>Evolución del consumo</h2><p>Uso ideal diario del Motor 02. La tendencia de ventas aparece como contexto, no como consumo de inventario.</p></div></div><div class="trend-panel"><div class="trend-select"><label>Artículo a analizar</label><select id="trendItemSelect"></select></div><div class="trend-metrics"><div><span>Promedio 7 días</span><strong id="trendRecent">—</strong></div><div><span>Promedio anterior</span><strong id="trendPrevious">—</strong></div><div><span>Variación</span><strong id="trendChange">—</strong></div><div><span>Días con registros</span><strong id="trendDays">—</strong></div></div><div class="chart-area" id="chartArea"><div class="empty-chart">Selecciona un artículo con historial de uso.</div></div><div class="trend-notes" id="trendNotes"></div></div><div class="section-bar chart-section"><div><h2>Contexto de operación</h2><p>Transacciones y actividad del Motor 01, más referencias de venta del Motor 03.</p></div></div><div class="context-grid"><div class="context-box"><span>Transacciones · último día disponible</span><strong id="lastTransactions">—</strong><small id="lastTransactionsDay"></small></div><div class="context-box"><span>Venta neta · último día disponible</span><strong id="lastSales">—</strong><small>Motor 01 · fuente de contexto</small></div></div></section>
 <section class="view hidden" id="view-conciliacion"><div class="section-bar"><div><h2>Conciliación de catálogos</h2><p>SAP del inventario ≠ IDArticulo del Motor 02. Confirma enlaces antes de hacer un pedido definitivo.</p></div><button class="btn ghost" id="bulkConfirm">✓ Confirmar coincidencias seguras</button></div><div class="notice">Se pueden consultar sugerencias por similitud de nombre, pero **no se equiparan códigos diferentes**. Las unidades de uso que no se puedan convertir requieren captura manual.</div><div class="table-scroll"><table class="data-table"><thead><tr><th>INVENTARIO SAP</th><th>SUGERENCIA DE USO</th><th class="num">CONFIANZA</th><th>ESTADO</th><th>ACCIÓN</th></tr></thead><tbody id="reconcileBody"></tbody></table></div></section>
 <section class="settings-wrap reset-zone" id="resetZone"><div class="section-bar compact"><div><h2>Administración de datos</h2><p>Las acciones eliminan únicamente el conjunto seleccionado, previa confirmación. Descarga antes un respaldo privado si lo necesitas.</p></div></div><div class="reset-actions"><button class="btn ghost" id="clearMotors">Borrar motores 01 / 02 / 03</button><button class="btn ghost" id="clearInventory">Borrar todos los artículos de inventario</button><button class="btn ghost" id="clearTransit">Borrar todo el stock en tránsito</button><button class="btn ghost" id="clearReceived">Borrar entradas ya recibidas</button><button class="btn ghost" id="clearTransfersFooter">Borrar transferencias entre almacenes</button><button class="btn ghost" id="clearWasteFooter">Borrar todos los reportes de merma</button><button class="btn ghost" id="clearUses">Borrar todos los usos por día (motor, alterno y manual)</button><button class="btn ghost" id="clearSupplement">Borrar solo uso alterno Excel</button><button class="btn ghost" id="clearCostReport">Borrar Análisis Coste Producto</button><button class="btn danger" id="resetAllBtn">↺ Reiniciar todo</button></div></section>
-<footer class="footer">Pedidos WOE · Planificación local · Revisa cantidades y múltiplos antes de realizar el pedido en el sistema oficial. <span class="version-mark">v15.3.0</span></footer>
+<footer class="footer">Pedidos WOE · Planificación local · Revisa cantidades y múltiplos antes de realizar el pedido en el sistema oficial. <span class="version-mark">v15.4.1</span></footer>
 </div>
 </main>
 </div>
@@ -2748,9 +2749,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const clone=$('helpExportable').cloneNode(true);
   clone.querySelectorAll('input').forEach(x=>{const span=document.createElement('span');span.textContent=x.value||'(Configurar en la página)';x.replaceWith(span)});
   clone.querySelectorAll('[data-resource], [data-template-download]').forEach(x=>x.remove());
-  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guía · Pedidos WOE v15</title><style>body{font:15px/1.65 system-ui;margin:0 auto;max-width:820px;padding:34px 22px;color:#173b2b;background:#f7faf7}h1{font-size:26px;color:#006241}h3{color:#006241;margin-top:30px}section{padding:15px 20px;border:1px solid #d5e7da;border-radius:12px;margin:13px 0;background:white}p{margin:8px 0}a{color:#006241}@media print{body{padding:0;background:white}section{break-inside:avoid}}</style></head><body><h1>Guía de uso · Pedidos WOE</h1><p>Versión 15.3.0 · Administración local de inventario y pedidos.</p>${clone.innerHTML}</body></html>`;
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guía · Pedidos WOE v15</title><style>body{font:15px/1.65 system-ui;margin:0 auto;max-width:820px;padding:34px 22px;color:#173b2b;background:#f7faf7}h1{font-size:26px;color:#006241}h3{color:#006241;margin-top:30px}section{padding:15px 20px;border:1px solid #d5e7da;border-radius:12px;margin:13px 0;background:white}p{margin:8px 0}a{color:#006241}@media print{body{padding:0;background:white}section{break-inside:avoid}}</style></head><body><h1>Guía de uso · Pedidos WOE</h1><p>Versión 15.4.1 · Administración local de inventario y pedidos.</p>${clone.innerHTML}</body></html>`;
  }
- function downloadGuide(){const file=new Blob([guideDocument()],{type:'text/html;charset=utf-8'}),href=URL.createObjectURL(file),a=document.createElement('a');a.href=href;a.download='Guia_de_uso_Pedidos_WOE_v15_2.html';a.click();setTimeout(()=>URL.revokeObjectURL(href),3000)}
+ function downloadGuide(){const file=new Blob([guideDocument()],{type:'text/html;charset=utf-8'}),href=URL.createObjectURL(file),a=document.createElement('a');a.href=href;a.download='Guia_de_uso_Pedidos_WOE_v15_4_1.html';a.click();setTimeout(()=>URL.revokeObjectURL(href),3000)}
  $('guideDownload').addEventListener('click',downloadGuide);
  $('guidePrint').addEventListener('click',()=>{const printed=guideDocument().replace('</body>','<script>window.addEventListener("load",()=>setTimeout(()=>window.print(),400));<\/script></body>');const blob=new Blob([printed],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),w=window.open(url,'_blank');if(!w)status('Activa ventanas emergentes para imprimir la guía. También puedes descargarla en HTML.');setTimeout(()=>URL.revokeObjectURL(url),60000)});
  // Los efectos nunca capturan números mientras se edita un formulario o una celda.
@@ -2804,26 +2805,82 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   cleanup=setTimeout(hide,4200);
  }
  function midiHz(note){return 440*Math.pow(2,(note-69)/12)}
- function piano8Note(ctx,midi,when,length,volume){
-  // Motivo de piano ORIGINAL, sintetizado en 8 bits, sin muestras externas.
-  const gain=ctx.createGain();gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.009);gain.gain.exponentialRampToValueAtTime(volume*.2,when+Math.min(.11,length*.55));gain.gain.exponentialRampToValueAtTime(.0001,when+length);
-  const filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.setValueAtTime(2200,when);filter.frequency.exponentialRampToValueAtTime(780,when+length);
-  const o1=ctx.createOscillator(),o2=ctx.createOscillator();o1.type='triangle';o2.type='square';o1.frequency.value=midiHz(midi);o2.frequency.value=midiHz(midi)*2;
-  const sub=ctx.createGain();sub.gain.value=.13;o1.connect(filter);o2.connect(sub);sub.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
-  o1.start(when);o2.start(when);o1.stop(when+length+.015);o2.stop(when+length+.015);
+ // Piano físico aproximado con cuerdas ligeramente desafinadas, ataque de martillo y reverberación.
+ // Los compases proceden únicamente del fragmento de partitura facilitado en el chat.
+ function acousticPianoVoice(ctx,midi,when,duration,velocity,bus){
+  const f=midiHz(midi),vol=Math.max(.12,Math.min(1,velocity));
+  const amp=ctx.createGain();
+  amp.gain.setValueAtTime(.00001,when);
+  amp.gain.exponentialRampToValueAtTime(vol*.115,when+.009);
+  amp.gain.exponentialRampToValueAtTime(vol*.048,when+.13);
+  amp.gain.setValueAtTime(vol*.045,when+Math.max(.15,duration));
+  amp.gain.exponentialRampToValueAtTime(.00001,when+Math.max(.15,duration)+.68);
+  amp.connect(bus);
+  const harmonic=[[1,.72,-1.9],[1,.7,1.6],[1,.52,0],[2,.23,-.3],[3,.11,.5],[4,.047,0],[5,.023,0]];
+  for(const [n,level,cents] of harmonic){
+   const osc=ctx.createOscillator(),g=ctx.createGain();
+   osc.type='sine';osc.frequency.setValueAtTime(f*n*Math.pow(2,cents/1200),when);
+   g.gain.setValueAtTime(level,when);
+   osc.connect(g);g.connect(amp);osc.start(when);osc.stop(when+Math.max(.15,duration)+.72);
+  }
+  // Golpe de macillo breve con componente de ruido filtrado.
+  const noiseSamples=Math.max(64,Math.round(ctx.sampleRate*.037));
+  const buf=ctx.createBuffer(1,noiseSamples,ctx.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<noiseSamples;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(noiseSamples*.17));
+  const n=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),ng=ctx.createGain();
+  n.buffer=buf;filter.type='bandpass';filter.frequency.value=Math.min(5800,Math.max(1200,f*7));filter.Q.value=.75;
+  ng.gain.value=vol*.018;n.connect(filter);filter.connect(ng);ng.connect(bus);n.start(when);
  }
  function piano(){
   hide();layer.hidden=false;
-  layer.innerHTML='<div class="woe-piano-scene"><div class="woe-piano-head">8-BIT PIANO</div><div class="woe-piano-sub">SECUENCIA ORIGINAL · RETRO</div><div class="woe-piano-keys">'+Array.from({length:15},(_,i)=>`<span class="woe-key" style="--k:${i}"></span>`).join('')+'</div><div class="woe-piano-bars">'+Array.from({length:22},(_,i)=>`<i style="--i:${i}"></i>`).join('')+'</div></div>';
+  layer.innerHTML='<div class="woe-piano-scene"><div class="woe-piano-head">PIANO ACÚSTICO</div><div class="woe-piano-sub">FRAGMENTO DE PARTITURA · COMPASES 6–10</div><div class="woe-piano-keys">'+Array.from({length:15},(_,i)=>`<span class="woe-key" style="--k:${i}"></span>`).join('')+'</div><div class="woe-piano-bars">'+Array.from({length:22},(_,i)=>`<i style="--i:${i}"></i>`).join('')+'</div></div>';
+  const keys=Array.from(layer.querySelectorAll('.woe-key'));
   withAudio(ctx=>{
-   const t=ctx.currentTime+.09,beat=.273;
-   // Frase original de piano sincopado menor (no reproduce una canción comercial).
-   const melody=[72,75,79,75,70,75,79,82,79,75,72,70,67,70,75,72, 72,75,79,82];
-   melody.forEach((m,i)=>piano8Note(ctx,m,t+i*beat*.8,beat*.7,.048));
-   [48,44,46,43,48].forEach((m,i)=>piano8Note(ctx,m,t+i*beat*3.2,.55,.07));
-   for(let i=0;i<16;i+=2)tone(ctx,i%4?135:115,t+i*beat*.8,.07,.009,null,'square');
-  },6800);
-  cleanup=setTimeout(hide,5500);
+   const t=ctx.currentTime+.11,eighth=.305,bar=eighth*8;
+   const bus=ctx.createGain();bus.gain.value=.59;
+   const compressor=ctx.createDynamicsCompressor();compressor.threshold.value=-18;compressor.knee.value=18;compressor.ratio.value=3;compressor.attack.value=.005;compressor.release.value=.2;
+   bus.connect(compressor);compressor.connect(ctx.destination);
+   // Reverberación de una sala pequeña, generada localmente sin audios externos.
+   const wet=ctx.createGain();wet.gain.value=.17;
+   const conv=ctx.createConvolver();const length=Math.round(ctx.sampleRate*1.65);
+   const impulse=ctx.createBuffer(2,length,ctx.sampleRate);
+   for(let ch=0;ch<2;ch++){
+    const data=impulse.getChannelData(ch);
+    for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/length,2.5)*.38;
+   }
+   conv.buffer=impulse;bus.connect(conv);conv.connect(wet);wet.connect(compressor);
+   let notes=[];
+   function note(barIndex,pos,pitches,span=.87,vel=.63){
+    for(const pitch of pitches)notes.push({when:t+(barIndex*8+pos)*eighth,pitch,duration:eighth*span,vel});
+   }
+   // Compás 6: figuras de la melodía superior y octavas graves.
+   [71,76,81,71,71,76,79,76].forEach((p,i)=>{if(i!==4)note(0,i,[p],i===3?1.65:.9,i===3?.61:.69)});
+   [[0,[28,40],1.1],[2,[28,40],1.35],[3.5,[28,40],.44],[4,[28,40],.92],[5,[28,40],.85],[6,[28,40],.85],[7,[28,40],.85]].forEach(([pos,ch,span])=>note(0,pos,ch,span,.72));
+   // Compás 7: ocho ataques de acordes; bajo separado.
+   for(let i=0;i<8;i++)note(1,i,[69,73,81],.73,i%4===0?.63:.5);
+   note(1,0,[33,45],2.5,.78);note(1,6,[33,45],1.45,.69);
+   // Compás 8: variación armónica en la mano derecha y base grave.
+   for(let i=0;i<8;i++)note(2,i,i<4?[71,76,79]:[71,74,79],.78,i%4===0?.62:.51);
+   note(2,0,[28,40],2.6,.83);note(2,6,[28,40],1.3,.72);
+   // Compás 9: retorna la figura de acordes.
+   for(let i=0;i<8;i++)note(3,i,[69,73,81],.78,i%4===0?.65:.55);
+   note(3,0,[33,45],2.7,.82);note(3,6,[33,45],1.3,.72);
+   // Compás 10: cuatro corcheas, silencio, acorde de cierre.
+   for(let i=0;i<4;i++)note(4,i,i<3?[71,76,81]:[71,74,79],.76,.59);
+   note(4,6,[71,74,79],1.52,.68);
+   [0,4,6].forEach((i)=>note(4,i,[28,40],i===6?1.3:1.65,.78));
+   notes.forEach(({when,pitch,duration,vel})=>{
+     acousticPianoVoice(ctx,pitch,when,duration,vel,bus);
+     const delay=Math.max(0,Math.round((when-ctx.currentTime)*1000));
+     setTimeout(()=>{
+       if(layer.hidden||!layer.querySelector('.woe-piano-scene'))return;
+       const key=keys[(pitch+2)%keys.length];if(!key)return;
+       key.classList.add('woe-key-active');
+       setTimeout(()=>key.classList.remove('woe-key-active'),Math.max(105,Math.round(duration*650)));
+     },delay);
+   });
+  },15400);
+  cleanup=setTimeout(hide,15000);
  }
  function conchAudio(ctx){
   const t=ctx.currentTime+.05;
@@ -2850,8 +2907,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.isComposing||!/^[0-9]$/.test(e.key))return;
   if(e.target instanceof Element && e.target.closest('input,textarea,select,[contenteditable="true"],[role="textbox"]'))return;
   const now=Date.now();if(now-lastKey>3500)buffer='';lastKey=now;buffer=(buffer+e.key).slice(-11);
-  if(buffer.endsWith('55454154471')){buffer='';rocket()}
-  else if(buffer.endsWith('26100901')){buffer='';princess()}
+  if(buffer.endsWith('5545415471')){buffer='';princess()}
+  else if(buffer.endsWith('26100901')){buffer='';rocket()}
   else if(buffer.endsWith('393909')){buffer='';smi()}
   else if(buffer.endsWith('666')){buffer='';piano()}
  });

@@ -1,4 +1,4 @@
-# Pedidos WOE · versión 15.3.0
+# Pedidos WOE · versión 15.4.1
 
 Aplicación local de preparación de pedidos compatible con **GitHub Pages**. El navegador procesa el inventario, los motores y los movimientos de stock. La aplicación no envía pedidos al sistema WOE oficial.
 
@@ -6,7 +6,7 @@ Aplicación local de preparación de pedidos compatible con **GitHub Pages**. El
 
 Reemplaza `index.html` por el de esta versión. No se han cambiado los cálculos de stock, consumos ni propuestas de pedido. La plantilla de usos alternos **ya no se publica como un Excel genérico**: la aplicación la crea al momento de descargarla, con los artículos del inventario cargado en esa sesión. Por lo tanto, no es necesario subir `Plantilla_Usos_Alternos_WOE.xlsx` a GitHub; puedes quitar el archivo estático antiguo del repositorio para evitar confusiones.
 
-El archivo `JSZip-LICENSE.md` incluye la licencia de la biblioteca integrada. `Guia_Pedidos_WOE_v15_3.html` es una copia independiente de las instrucciones y también está accesible desde **Ayuda** en la aplicación.
+El archivo `JSZip-LICENSE.md` incluye la licencia de la biblioteca integrada. `Guia_Pedidos_WOE_v15_4_1.html` es una copia independiente de las instrucciones y también está accesible desde **Ayuda** en la aplicación.
 
 ## Nuevo formato dinámico de usos alternos
 
@@ -35,3 +35,7 @@ El archivo `JSZip-LICENSE.md` incluye la licencia de la biblioteca integrada. `G
 ## Verificación recomendada
 
 Carga primero un inventario real, descarga el nuevo formato y comprueba que coincidan el número de SAP y sus nombres. Escribe una tasa positiva en un artículo sin uso válido de Motor 02 y vuelve a cargar el archivo. Confirma que la etiqueta del artículo pase a **Excel alterno** y que la propuesta cambie. Revisa conversiones y múltiplos antes de enviar el pedido oficial.
+
+## Ajuste de activación de escenas
+
+Se han corregido los atajos de teclado internos sin modificar las instrucciones de uso ni la lógica de pedidos.
