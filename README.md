@@ -1,45 +1,37 @@
-# Pedidos WOE · v15.0.0
+# Pedidos WOE · versión 15.3.0
 
-Aplicación independiente de planeación de pedidos, preparada para **GitHub Pages**. Trabaja con datos cargados localmente en el navegador; no envía pedidos al sistema oficial WOE.
+Aplicación local de preparación de pedidos compatible con **GitHub Pages**. El navegador procesa el inventario, los motores y los movimientos de stock. La aplicación no envía pedidos al sistema WOE oficial.
 
-## Instalación
+## Actualización desde v15.2.0
 
-1. Sube **`index.html`** y **`Plantilla_Usos_Alternos_WOE.xlsx`** al directorio de publicación de GitHub Pages (recomendado: raíz del repositorio).
-2. Mantén en GitHub los dos motores de consulta únicamente si estás autorizado a publicarlos: **Motor 01 (auditoría de transacciones)** y **Motor 02 (uso y stock)**. **No están incluidos en este ZIP** porque contienen información operativa.
-3. Abre la aplicación publicada. Pulsa **Ayuda** en el encabezado y utiliza **Motor 01 / Motor 02** en la sección Descargas para obtenerlos. Si GitHub los tiene en otra carpeta o con otro nombre, cambia las **rutas relativas** desde esa misma ventana de Ayuda. Las rutas predeterminadas son `Motor_01_Auditoria_Transacciones (1).xlsm` y `Motor_02_Uso_Stock.xlsm`.
-4. Recarga la aplicación con Ctrl+F5 tras la publicación.
+Reemplaza `index.html` por el de esta versión. No se han cambiado los cálculos de stock, consumos ni propuestas de pedido. La plantilla de usos alternos **ya no se publica como un Excel genérico**: la aplicación la crea al momento de descargarla, con los artículos del inventario cargado en esa sesión. Por lo tanto, no es necesario subir `Plantilla_Usos_Alternos_WOE.xlsx` a GitHub; puedes quitar el archivo estático antiguo del repositorio para evitar confusiones.
 
-> **Privacidad:** en un repositorio público, cualquier visitante puede descargar los motores allí publicados. Comprueba la clasificación y permisos corporativos antes de alojar datos reales de ventas o inventario. La plantilla vacía no contiene información operativa y sí se puede publicar.
+El archivo `JSZip-LICENSE.md` incluye la licencia de la biblioteca integrada. `Guia_Pedidos_WOE_v15_3.html` es una copia independiente de las instrucciones y también está accesible desde **Ayuda** en la aplicación.
 
-## Novedades v15
+## Nuevo formato dinámico de usos alternos
 
-- Encabezado visual con mayor jerarquía, fijo en la parte superior para acceder siempre a **Espacio de trabajo**.
-- Calendario de recepción reorganizado en tarjetas adaptables al ancho de la pantalla.
-- Modo oscuro o claro, con preferencia guardada en ese navegador.
-- Centro de **Ayuda** desde el encabezado: guía para ver, descargar como HTML o imprimir/guardar PDF.
-- Descargas de Motor 01, Motor 02 desde las rutas disponibles en el mismo GitHub Pages.
-- Descarga de una plantilla vacía de usos alternos con las columnas `DIA`, `SAP`, `Producto` y `Promedio`.
-- Se conserva la funcionalidad de inventarios, motores, fuente alternativa de uso, transacciones manuales, mermas, traspasos, recibidos, tránsito, pedidos por proveedor, revisión y exportación.
+1. Carga **Inventario / Stock inicial** desde **Espacio de trabajo → Inventario y motores** (PDF, XLS, XLSX, XLSM o CSV en los formatos que ya reconoce la aplicación).
+2. Abre **Ayuda → Generar Excel con mis SAP**. También puedes pulsar **Descargar formato con mis SAP** dentro de **Espacio de trabajo → Inventario y motores**. Antes de cargar el stock, ambos botones están desactivados.
+3. El archivo descargado contiene una sola hoja, **Usos alternos**, con **un renglón por SAP del inventario**. Se precargan `SAP`, `Producto` y `Unidad base`; la columna `Uso diario` se deja **en blanco para la captura del gerente**.
+4. Escribe únicamente números iguales o mayores que cero en **Uso diario**, en unidades por día según la columna **Unidad base** (PZA, UND, KG o L). Los vacíos y ceros no aportan un consumo positivo. Guarda el libro en formato `.xlsx`.
+5. Carga el libro terminado desde **Espacio de trabajo → Inventario y motores → Cargar usos alternos**.
+6. La aplicación relaciona los artículos exclusivamente mediante SAP. La precedencia continúa siendo **captura manual de artículo → Motor 02 positivo → Excel alterno**. Cuando se utiliza como fuente **Análisis Coste Producto**, la selección de fuente es explícita y este Excel no reemplaza ese análisis.
 
-## Plantilla de usos alternos
+### Compatibilidad y seguridad
 
-1. Descarga `Plantilla_Usos_Alternos_WOE.xlsx` desde **Ayuda → Descargas**.
-2. En la hoja **Usos alternos**, registra **un SAP por fila**, el nombre del artículo y su **Promedio diario positivo**. DIA es una referencia opcional.
-3. Guarda como `.xlsx`.
-4. Desde **Espacio de trabajo → Inventario y motores → Cargar usos alternos**, sube ese archivo.
-5. Se utiliza únicamente cuando el Motor 02 no tiene un promedio positivo para ese SAP; los usos manuales tienen precedencia.
-6. No se suman promedios duplicados. Los registros repetidos con valores contradictorios se excluyen hasta que se corrijan.
+- Los Excel de la versión anterior con columnas `DIA`, `SAP`, `Producto` y `Promedio` siguen siendo compatibles. Si no proporcionan unidad, se asume **PZA por día**.
+- El nuevo Excel permite indicar la unidad. Si el cálculo trabaja en piezas y el uso está en KG o L, la aplicación convierte **solo cuando la equivalencia del producto es identificable**; de lo contrario requiere validar la unidad.
+- Los promedios repetidos no se suman. Si el mismo SAP aparece con promedios o unidades contradictorias, se excluye hasta resolver el conflicto.
+- **No publiques el Excel generado desde tu inventario real en un repositorio público.** Contiene la lista de artículos de tu tienda; debe cargarse localmente desde el navegador.
 
-## Uso resumido
+## Otras funciones conservadas
 
-- **Inventario primero:** carga un PDF o Excel con SAP, artículo, cantidad y fecha del stock.
-- **Motores después:** Motor 01 aporta transacciones; Motor 02 aporta consumo diario. También puedes usar Análisis Coste Producto como fuente alternativa y capturar transacciones manualmente.
-- **Calendario:** marca días de recepción y de operación, revisa las fechas, elige la entrega, días de seguridad y variación global. Los días cerrados no generan consumo estimado.
-- **Movimientos opcionales:** carga entradas recibidas, pedidos en tránsito, traspasos confirmados y mermas. Revisa las fechas para evitar duplicidades respecto al conteo base.
-- **Revisa y exporta:** haz doble clic sobre el artículo para editar, confirma la unidad de pedido, marca Revisado y exporta a Excel o imprime.
+- Calendario de entregas y días de operación, días de seguridad decimales, variación global y transacciones manuales o Motor 01.
+- Motor 02 o Análisis Coste Producto como fuente de consumo, con priorización de registros manuales.
+- Inventario inicial en diferentes formatos, artículos recibidos, tránsito, traspasos confirmados y mermas fechadas.
+- Filtro por proveedor y familias, revisión, doble clic sobre artículo para editar y exportación Excel.
+- Encabezado fijo, modo oscuro y centro de Ayuda.
 
-## Alcance y advertencias
+## Verificación recomendada
 
-- La aplicación es una herramienta de apoyo; verifica unidades, pick packs, conversiones y disponibilidad de proveedor antes del pedido real.
-- El audio, los permisos del navegador y la descarga de archivos desde el repositorio dependen de la configuración y compatibilidad del navegador.
-- La guía completa está dentro del botón **Ayuda** de la página.
+Carga primero un inventario real, descarga el nuevo formato y comprueba que coincidan el número de SAP y sus nombres. Escribe una tasa positiva en un artículo sin uso válido de Motor 02 y vuelve a cargar el archivo. Confirma que la etiqueta del artículo pase a **Excel alterno** y que la propuesta cambie. Revisa conversiones y múltiplos antes de enviar el pedido oficial.

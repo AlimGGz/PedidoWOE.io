@@ -292,13 +292,41 @@ html[data-woe-theme=dark] .calendar-v15 .days-selector input:checked+span{backgr
 html[data-woe-theme=dark] .traffic-bar{background:#40a16c!important}html[data-woe-theme=dark] .traffic-num,html[data-woe-theme=dark] .traffic-day,html[data-woe-theme=dark] .traffic-manual-head strong{color:#dcf5e3!important}
 html[data-woe-theme=dark] .woe-help-dialog{background:#1a2824;color:#e8faee}html[data-woe-theme=dark] .help-section h3{color:#84dbac!important}html[data-woe-theme=dark] .help-footer{background:#14231e}html[data-woe-theme=dark] .help-top{background:#09472e}
 @media print{.woe-fixed-header,.woe-help-dialog{display:none!important}html[data-woe-theme=dark]{color-scheme:light}html[data-woe-theme=dark] body{background:white;color:black}}
-/* Easter egg overlays (not included in help content) */
-.woe-easter{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}.woe-easter[hidden]{display:none!important}.easter-rocket{position:absolute;top:25%;left:-330px;width:min(320px,62vw);transform:rotate(-8deg);filter:drop-shadow(0 0 19px #58d5ff66);animation:woe-rocket-flight 4.4s cubic-bezier(.2,.2,.55,.92) forwards;will-change:transform,left}.easter-rocket svg{width:100%;display:block;overflow:visible}.rocket-exhaust{transform-origin:30% 50%;animation:woe-engine .13s ease-in-out infinite alternate}.rocket-trail{position:absolute;left:-500px;top:49%;width:550px;height:55px;background:linear-gradient(90deg,transparent,#ffb54a55,#ffe58bb4,transparent);filter:blur(19px);animation:woe-rocket-trail 4.4s linear forwards}.rocket-stars{position:absolute;inset:0;background-image:radial-gradient(circle at 20% 30%,#fff 1px,transparent 2px),radial-gradient(circle at 70% 50%,#fff9bb 2px,transparent 3px),radial-gradient(circle at 45% 85%,#d7fdff 1px,transparent 2px);background-size:220px 180px;opacity:.8}
-@keyframes woe-rocket-flight{0%{left:-340px;transform:translateY(35vh) rotate(-16deg) scale(.85)}28%{transform:translateY(7vh) rotate(-4deg) scale(1)}60%{transform:translateY(-10vh) rotate(7deg) scale(1.16)}100%{left:calc(100vw + 350px);transform:translateY(-34vh) rotate(-14deg) scale(1.3)}}
-@keyframes woe-rocket-trail{0%{transform:translateX(-420px)}100%{transform:translateX(calc(100vw + 450px))}}@keyframes woe-engine{from{transform:scaleX(.9) scaleY(.8)}to{transform:scaleX(1.24) scaleY(1.18)}}
-.woe-princess{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#452e75aa,transparent 58%),#070d1bcd;animation:woe-princess-intro 4.1s ease forwards;display:grid;place-items:center}.woe-princess-word{font-size:clamp(38px,7.5vw,85px);font-family:Georgia,serif;font-weight:bold;color:#fff3d7;text-shadow:0 0 18px #cbaaee,0 0 45px #ffb5e4;letter-spacing:.045em;animation:woe-word 3.5s ease both}.twinkle{position:absolute;left:var(--x);top:var(--y);font-size:var(--sz);color:#fff8c6;filter:drop-shadow(0 0 8px #ffeaa1);animation:woe-twinkle var(--duration) ease-in-out infinite alternate}
+/* Animaciones opcionales de pantalla, independientes de los cálculos de pedido. */
+.woe-easter{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;isolation:isolate}
+.woe-easter[hidden]{display:none!important}
+.easter-rocket{position:absolute;top:24%;left:-360px;width:min(380px,62vw);transform:rotate(-8deg);filter:drop-shadow(0 0 19px #58d5ff66);animation:woe-rocket-flight 5.3s cubic-bezier(.23,.18,.6,.95) forwards;will-change:transform,left}
+.easter-rocket>.rocket-body{width:100%;display:block;overflow:visible}
+.rocket-exhaust{transform-origin:25% 50%;animation:woe-engine .13s ease-in-out infinite alternate}
+.rocket-trail{position:absolute;left:-500px;top:49%;width:550px;height:55px;background:linear-gradient(90deg,transparent,#ffb54a55,#ffe58bb4,transparent);filter:blur(19px);animation:woe-rocket-trail 5.3s linear forwards}
+.rocket-stars{position:absolute;inset:0;background-image:radial-gradient(circle at 20% 30%,#fff 1px,transparent 2px),radial-gradient(circle at 70% 50%,#fff9bb 2px,transparent 3px),radial-gradient(circle at 45% 85%,#d7fdff 1px,transparent 2px);background-size:220px 180px;opacity:.8}
+.woe-astronaut{position:absolute;width:41%;max-width:170px;left:-41%;top:29%;filter:drop-shadow(0 8px 8px #001a3055);transform-origin:70% 44%;animation:woe-astronaut-float 1.55s ease-in-out infinite alternate;overflow:visible}
+.woe-astronaut-tether{position:absolute;left:-24%;top:44%;width:42%;height:35%;overflow:visible}
+.woe-astronaut-tether path{fill:none;stroke:#d8e6eb;stroke-width:4;stroke-dasharray:5 5;filter:drop-shadow(0 0 3px #8fe4ff)}
+@keyframes woe-rocket-flight{0%{left:-390px;transform:translateY(31vh) rotate(-15deg) scale(.88)}28%{transform:translateY(5vh) rotate(-4deg) scale(1)}63%{transform:translateY(-10vh) rotate(7deg) scale(1.16)}100%{left:calc(100vw + 460px);transform:translateY(-32vh) rotate(-12deg) scale(1.32)}}
+@keyframes woe-rocket-trail{0%{transform:translateX(-420px)}100%{transform:translateX(calc(100vw + 540px))}}
+@keyframes woe-engine{from{transform:scaleX(.9) scaleY(.8)}to{transform:scaleX(1.24) scaleY(1.18)}}
+@keyframes woe-astronaut-float{from{transform:rotate(13deg) translateY(-11px)}to{transform:rotate(-13deg) translateY(12px)}}
+.woe-princess{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#452e75aa,transparent 58%),#070d1bcd;animation:woe-princess-intro 4.1s ease forwards;display:grid;place-items:center}
+.woe-princess-word{font-size:clamp(38px,7.5vw,85px);font-family:Georgia,serif;font-weight:bold;color:#fff3d7;text-shadow:0 0 18px #cbaaee,0 0 45px #ffb5e4;letter-spacing:.045em;animation:woe-word 3.5s ease both}
+.twinkle{position:absolute;left:var(--x);top:var(--y);font-size:var(--sz);color:#fff8c6;filter:drop-shadow(0 0 8px #ffeaa1);animation:woe-twinkle var(--duration) ease-in-out infinite alternate}
 @keyframes woe-princess-intro{0%{opacity:0}12%,80%{opacity:1}100%{opacity:0}}@keyframes woe-word{0%{transform:scale(.65);opacity:0}25%,75%{transform:scale(1);opacity:1}100%{transform:scale(1.07);opacity:0}}@keyframes woe-twinkle{0%{opacity:.15;transform:scale(.55) rotate(0deg)}100%{opacity:1;transform:scale(1.28) rotate(45deg)}}
-@media(prefers-reduced-motion:reduce){.easter-rocket{animation-duration:2s}.woe-princess-word{animation-duration:2.5s}.twinkle{animation-duration:2s}}
+.woe-piano-scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;background:radial-gradient(ellipse at 50% 38%,#392360dd,#091323f5 68%);animation:woe-fade-scene 5.3s ease both}
+.woe-piano-head{font-family:monospace;font-size:clamp(20px,4.2vw,48px);font-weight:900;color:#cef8ff;letter-spacing:.17em;text-shadow:4px 4px 0 #643990,0 0 18px #52dafb}
+.woe-piano-sub{font:700 11px/1.6 monospace;color:#aabdd9;letter-spacing:.3em;text-align:center}
+.woe-piano-keys{display:flex;width:min(680px,85vw);height:clamp(90px,18vw,156px);padding:9px;background:#151b3c;border:5px solid #5f5aae;box-shadow:0 12px 0 #171633,0 0 42px #656ee766;border-radius:4px}
+.woe-key{flex:1;background:linear-gradient(#fbfcff,#adb5e6);border:2px solid #34375a;border-radius:0 0 7px 7px;animation:woe-key-pulse 1.15s steps(1,end) infinite;animation-delay:calc(var(--k)*-0.17s)}
+.woe-key:nth-child(2n){background:linear-gradient(#2a3160,#12172d);height:70%;margin:0 -8px;z-index:1;border-color:#7683c8}
+.woe-piano-bars{height:45px;display:flex;align-items:end;gap:9px}.woe-piano-bars i{display:block;width:14px;height:24px;background:#61e9e0;box-shadow:0 0 12px #47e6f5;animation:woe-bar .6s steps(2,end) infinite alternate;animation-delay:calc(var(--i)*-.11s)}
+@keyframes woe-key-pulse{0%,74%{filter:brightness(1)}75%,99%{filter:brightness(.65)}}@keyframes woe-bar{to{height:8px;background:#a473eb}}@keyframes woe-fade-scene{0%,100%{opacity:0}10%,88%{opacity:1}}
+.woe-smi-scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 46%,#8d633044,#0d0f0cf5 65%);animation:woe-fade-scene 6.4s ease both}
+.woe-smi-ring{position:absolute;width:min(74vw,560px);height:min(74vw,560px);border:2px solid #b89c6366;border-radius:50%;box-shadow:0 0 0 24px #bc955215,0 0 0 49px #bc95520d;animation:woe-ring-breathe 1.5s ease-in-out infinite alternate}
+.woe-smi-scene>svg{width:min(170px,32vw);height:auto;fill:none;stroke:#d6b16e;stroke-width:4;filter:drop-shadow(0 0 14px #bd904e77);animation:woe-shell-tilt 2s ease-in-out infinite alternate}
+.woe-smi-title{z-index:1;color:#e8cc8e;font:900 clamp(34px,7vw,86px)/1.15 Georgia,serif;letter-spacing:.06em;text-align:center;text-shadow:0 0 25px #cda453aa,0 7px 6px #000a;max-width:92vw}
+.woe-smi-rule{z-index:1;height:2px;width:min(330px,55vw);background:linear-gradient(90deg,transparent,#e9bc75,transparent)}
+.woe-smi-caption{z-index:1;color:#dbc49f;font:650 clamp(13px,2vw,19px) Georgia,serif;letter-spacing:.2em;text-align:center}
+@keyframes woe-ring-breathe{from{transform:scale(.92);opacity:.5}to{transform:scale(1.09);opacity:1}}@keyframes woe-shell-tilt{to{transform:rotate(7deg) scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.easter-rocket{animation-duration:3.5s}.woe-astronaut{animation-duration:4s}.woe-princess-word{animation-duration:3s}.twinkle{animation-duration:3s}.woe-piano-bars i{animation-duration:2s}.woe-smi-ring{animation-duration:3s}}
 
 </style>
 </head>
@@ -411,7 +439,7 @@ html[data-woe-theme=dark] .woe-help-dialog{background:#1a2824;color:#e8faee}html
 <section class="view hidden" id="view-tendencia"><div class="section-bar"><div><h2>Evolución del consumo</h2><p>Uso ideal diario del Motor 02. La tendencia de ventas aparece como contexto, no como consumo de inventario.</p></div></div><div class="trend-panel"><div class="trend-select"><label>Artículo a analizar</label><select id="trendItemSelect"></select></div><div class="trend-metrics"><div><span>Promedio 7 días</span><strong id="trendRecent">—</strong></div><div><span>Promedio anterior</span><strong id="trendPrevious">—</strong></div><div><span>Variación</span><strong id="trendChange">—</strong></div><div><span>Días con registros</span><strong id="trendDays">—</strong></div></div><div class="chart-area" id="chartArea"><div class="empty-chart">Selecciona un artículo con historial de uso.</div></div><div class="trend-notes" id="trendNotes"></div></div><div class="section-bar chart-section"><div><h2>Contexto de operación</h2><p>Transacciones y actividad del Motor 01, más referencias de venta del Motor 03.</p></div></div><div class="context-grid"><div class="context-box"><span>Transacciones · último día disponible</span><strong id="lastTransactions">—</strong><small id="lastTransactionsDay"></small></div><div class="context-box"><span>Venta neta · último día disponible</span><strong id="lastSales">—</strong><small>Motor 01 · fuente de contexto</small></div></div></section>
 <section class="view hidden" id="view-conciliacion"><div class="section-bar"><div><h2>Conciliación de catálogos</h2><p>SAP del inventario ≠ IDArticulo del Motor 02. Confirma enlaces antes de hacer un pedido definitivo.</p></div><button class="btn ghost" id="bulkConfirm">✓ Confirmar coincidencias seguras</button></div><div class="notice">Se pueden consultar sugerencias por similitud de nombre, pero **no se equiparan códigos diferentes**. Las unidades de uso que no se puedan convertir requieren captura manual.</div><div class="table-scroll"><table class="data-table"><thead><tr><th>INVENTARIO SAP</th><th>SUGERENCIA DE USO</th><th class="num">CONFIANZA</th><th>ESTADO</th><th>ACCIÓN</th></tr></thead><tbody id="reconcileBody"></tbody></table></div></section>
 <section class="settings-wrap reset-zone" id="resetZone"><div class="section-bar compact"><div><h2>Administración de datos</h2><p>Las acciones eliminan únicamente el conjunto seleccionado, previa confirmación. Descarga antes un respaldo privado si lo necesitas.</p></div></div><div class="reset-actions"><button class="btn ghost" id="clearMotors">Borrar motores 01 / 02 / 03</button><button class="btn ghost" id="clearInventory">Borrar todos los artículos de inventario</button><button class="btn ghost" id="clearTransit">Borrar todo el stock en tránsito</button><button class="btn ghost" id="clearReceived">Borrar entradas ya recibidas</button><button class="btn ghost" id="clearTransfersFooter">Borrar transferencias entre almacenes</button><button class="btn ghost" id="clearWasteFooter">Borrar todos los reportes de merma</button><button class="btn ghost" id="clearUses">Borrar todos los usos por día (motor, alterno y manual)</button><button class="btn ghost" id="clearSupplement">Borrar solo uso alterno Excel</button><button class="btn ghost" id="clearCostReport">Borrar Análisis Coste Producto</button><button class="btn danger" id="resetAllBtn">↺ Reiniciar todo</button></div></section>
-<footer class="footer">Pedidos WOE · Planificación local · Revisa cantidades y múltiplos antes de realizar el pedido en el sistema oficial. <span class="version-mark">v15.0.1</span></footer>
+<footer class="footer">Pedidos WOE · Planificación local · Revisa cantidades y múltiplos antes de realizar el pedido en el sistema oficial. <span class="version-mark">v15.3.0</span></footer>
 </div>
 </main>
 </div>
@@ -419,8 +447,8 @@ html[data-woe-theme=dark] .woe-help-dialog{background:#1a2824;color:#e8faee}html
  <div class="help-top"><div><span class="header-kicker">CENTRO DE APOYO</span><h2 id="helpTitle">Guía y recursos · Pedidos WOE</h2><p>Todo lo que necesitas para preparar un pedido desde el inventario.</p></div><button id="helpClose" type="button" class="workspace-close" aria-label="Cerrar ayuda">✕</button></div>
  <div class="help-content" id="helpExportable">
   <section class="help-section"><h3>01 · Archivos necesarios</h3><p><strong>Primero:</strong> inventario / stock inicial en PDF, XLS, XLSX o conteo diario. Debe incluir SAP, producto, cantidad y fecha. <strong>Después:</strong> Motor 01 (transacciones, opcional si los valores se capturan manualmente) y Motor 02 (usos diarios, o Análisis Coste Producto como fuente alternativa).</p><p>Los archivos de recibidos, tránsito, traspasos y mermas son opcionales. La aplicación procesa los datos en el navegador.</p></section>
-  <section class="help-section"><h3>02 · Descargas para tu equipo</h3><div class="resource-actions"><button type="button" class="btn primary" data-resource="motor01">↓ Motor 01</button><button type="button" class="btn primary" data-resource="motor02">↓ Motor 02</button><a class="btn ghost" href="./Plantilla_Usos_Alternos_WOE.xlsx" download>↓ Plantilla de usos alternos</a></div><p>Los motores se descargan desde el repositorio de GitHub Pages donde los publicaste. Si tienen otro nombre o están en una carpeta, ajusta sus rutas aquí:</p><div class="resource-paths"><label>Ruta relativa del Motor 01<input type="text" id="motor01Path" placeholder="Motor_01_Auditoria_Transacciones (1).xlsm"/></label><label>Ruta relativa del Motor 02<input type="text" id="motor02Path" placeholder="Motor_02_Uso_Stock.xlsm"/></label></div><p class="resource-note">La plantilla sí debe subirse a GitHub junto a <code>index.html</code>; es un archivo vacío y seguro para publicar. No publiques reportes reales de inventario, ventas o consumo en un repositorio público.</p></section>
-  <section class="help-section"><h3>03 · Cómo usar la plantilla</h3><p>Descarga <strong>Plantilla_Usos_Alternos_WOE.xlsx</strong>, abre la pestaña <strong>Usos alternos</strong> y completa los campos <strong>DIA, SAP, Producto y Promedio</strong>. Guarda el Excel y vuelve a cargarlo en <strong>Espacio de trabajo → Inventario y motores → Cargar usos alternos</strong>. El valor se utiliza cuando Motor 02 tiene consumo vacío o cero. Los valores manuales de un artículo mantienen prioridad.</p></section>
+  <section class="help-section"><h3>02 · Descargas para tu equipo</h3><div class="resource-actions"><button type="button" class="btn primary" data-resource="motor01">↓ Motor 01</button><button type="button" class="btn primary" data-resource="motor02">↓ Motor 02</button><button type="button" class="btn ghost" id="templateDownloadHelp" data-template-download disabled title="Primero carga el inventario en Espacio de trabajo">↓ Generar Excel con mis SAP</button></div><p>Los motores se descargan desde el repositorio de GitHub Pages donde los publicaste. Si tienen otro nombre o están en una carpeta, ajusta sus rutas aquí:</p><div class="resource-paths"><label>Ruta relativa del Motor 01<input type="text" id="motor01Path" placeholder="Motor_01_Auditoria_Transacciones (1).xlsm"/></label><label>Ruta relativa del Motor 02<input type="text" id="motor02Path" placeholder="Motor_02_Uso_Stock.xlsm"/></label></div><p class="resource-note">El Excel de usos alternos se genera con los artículos de tu inventario actual. <strong>Primero carga el stock</strong> para habilitar la descarga. No tienes que publicar ninguna plantilla en GitHub. Conserva estos datos privados: no publiques inventarios, motores ni hojas precargadas en un repositorio público.</p></section>
+  <section class="help-section"><h3>03 · Cómo usar la plantilla</h3><p><strong>1.</strong> Carga tu inventario/stock inicial. <strong>2.</strong> Pulsa «Generar Excel con mis SAP» en Ayuda o «Descargar formato con mis SAP» en Espacio de trabajo. El Excel se genera con un renglón por artículo: <strong>SAP, Producto y Unidad base</strong> completos, y <strong>Uso diario</strong> vacío. <strong>3.</strong> Llena exclusivamente «Uso diario» con la cantidad promedio por día en la unidad indicada (PZA, UND, L o KG), guarda como XLSX y vuelve a cargarlo desde <strong>Espacio de trabajo → Inventario y motores → Cargar usos alternos</strong>. Se utiliza si Motor 02 tiene consumo cero o vacío, sin desplazar usos manuales. Los archivos previos con la columna «Promedio» siguen siendo compatibles.</p></section>
   <section class="help-section"><h3>04 · Calendario y estimación</h3><p>Selecciona días de recepción y días abiertos. Confirma fecha actual y del conteo, elige la fecha de entrega, días de seguridad y variación de demanda. En la gráfica puedes introducir las transacciones esperadas por día. Si cuentas con Motor 01, las capturas manuales sustituyen exclusivamente los días que modifiques.</p></section>
   <section class="help-section"><h3>05 · Revisión y exportación</h3><p>La propuesta muestra el SAP, nombre, stock, recibido, merma, tránsito, consumo y cantidad sugerida con unidad. Haz doble clic en el artículo para editarlo. Verifica conversiones de piezas/kilos/litros y pick packs; después marca <strong>Revisado</strong>. Descarga el Excel o utiliza imprimir/PDF para archivar el pedido. La herramienta no envía el pedido al sistema oficial.</p></section>
  </div>
@@ -683,12 +711,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const context={...state.data,_recentWeight:cfg.recentWeight};
     const series=getSeries(workingItem,linkId,o,context,usageIndex);
     // Precedencia: captura manual > Motor 02 con promedio positivo > Excel alterno > Motor 02 cero/vacío.
-    // El Excel alterno contiene cantidades por pieza y se relaciona exclusivamente por código SAP.
+    // El uso alterno se captura en la unidad base indicada por SAP (PZA, UND, KG o L).
     const motorDaily=series.valid?Math.max(0,series.forecast):null;
     const alt=state.data.supplementaryUsage?.bySap?.[String(item.sap)]||null;
     const altAvailable=num(alt?.promedio,0)>0;
     const useSupplement=cfg.usageSourceMode!=='coste'&&!manual&&!(motorDaily>0)&&altAvailable;
-    const altFactor=['PZA','UND'].includes(unit)?1:(useSupplement?unitFactor(unit,'PZA',item.name):null);
+    const altFactor=useSupplement?unitFactor(unit,alt.unidad||'PZA',item.name):null;
     const alternateDaily=useSupplement&&altFactor>0?Math.max(0,num(alt.promedio,0))*altFactor:null;
     const costMode=cfg.usageSourceMode==='coste';
     const report=state.data.costReport;
@@ -780,7 +808,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if(item.stockNeedsReview&&!o.stockVerified)reasons.push('Confirmar stock convertido desde el archivo original: '+String(item.sourceStockValue??'')+' '+String(item.sourceStockUnit||''));
     if(['KG','L'].includes(item.unit)&&!o.stockVerified)reasons.push('Validar conversión del stock original a '+unit);
     if(['KG','L'].includes(unit)&&item.unit!==unit&&!o.stockVerified)reasons.push('Validar cambio a '+unit);
-    if(daily===null)reasons.push(costMode?(!report?'Cargar Análisis Coste Producto':!costRow?'Sin usos para el SAP y periodo seleccionados':'Validar conversión de '+costRow.unit+' a '+unit+' desde Análisis Coste Producto'):(useSupplement?'Validar conversión del promedio del Excel alterno (PZA/día) a '+unit:(series.reason||'Capturar consumo diario')));
+    if(daily===null)reasons.push(costMode?(!report?'Cargar Análisis Coste Producto':!costRow?'Sin usos para el SAP y periodo seleccionados':'Validar conversión de '+costRow.unit+' a '+unit+' desde Análisis Coste Producto'):(useSupplement?'Validar conversión del promedio del Excel alterno ('+(alt?.unidad||'PZA')+'/día) a '+unit:(series.reason||'Capturar consumo diario')));
     if(costMode&&!manual&&costRow?.missingReal>0)reasons.push('Uso real (columna X) ausente en '+costRow.missingReal+' día(s): se utilizó el ideal; validar fuente');
     if(costMode&&!manual&&costRow&&costRow.coveredDays<costRow.periodDays)reasons.push('Historial incompleto: '+costRow.coveredDays+' de '+costRow.periodDays+' días; el promedio usa días cubiertos');
     if(!costMode&&!manual&&!useSupplement&&linkId&&!o.confirmed)reasons.push('Confirmar artículo del Motor 02');
@@ -1526,6 +1554,7 @@ function sourceStatus(){
   const alt=d.supplementaryUsage||{};const altCount=Object.keys(alt.bySap||{}).length;const matching=d.inventory.filter(item=>Number(alt.bySap?.[item.sap]?.promedio)>0).length;
   $('supplementHint').innerHTML=alt.file?`<strong>Uso alterno: ${esc(alt.file)}</strong> · ${altCount} SAP con promedio positivo · ${matching} coinciden con el inventario. Se utiliza solo si el Motor 02 tiene uso diario vacío o cero; los usos manuales tienen prioridad.`:'Uso diario alterno: sin cargar. Complementa únicamente consumos vacíos o cero del Motor 02.';
   $('supplementHint').classList.toggle('loaded',!!alt.file);$('supplementBtn').classList.toggle('supplement-top',!!alt.file);
+  for(const b of [$('templateDownloadHelp'),$('templateDownloadWorkspace')])if(b){b.disabled=!haveData();b.title=haveData()?`Generar plantilla con ${d.inventory.length} artículos SAP del inventario cargado`:'Primero carga el inventario/stock inicial';}
   $('storeTag').textContent=d.storeId?`${d.storeId} · ${d.storeName||'Tienda'}`:'Sin datos';
 }
 function populateFamilies(){
@@ -1767,7 +1796,7 @@ function sourceTag(r){
   if(r.manual)return '<span class="usage-tag manual">Manual</span>';
   if(r.useCost)return `<span class="usage-tag coste" title="Mayor entre uso ideal W (o G como respaldo) y uso real X disponible, por intervalo">Coste ${esc(r.costRow?.selectedType==='real-o-ideal'?'· Mayor real/ideal':'· Ideal')}</span>`;
   if(r.costMode)return '<span class="usage-tag manual">Coste · Revisar</span>';
-  if(r.useSupplement)return '<span class="usage-tag alt" title="Promedio cargado por SAP desde Excel alterno; se usa solo cuando Motor 02 está vacío o en cero">Excel alterno</span>';
+  if(r.useSupplement)return '<span class="usage-tag alt" title="Uso diario cargado por SAP y unidad base desde Excel alterno; se usa solo cuando Motor 02 está vacío o en cero">Excel alterno</span>';
   if(r.linkId&&r.series.valid&&r.override.confirmed)return '<span class="usage-tag">Motor 02</span>';
   if(r.linkId&&r.series.valid)return '<span class="usage-tag suggested">Sugerido</span>';
   return '<span class="usage-tag manual">Por capturar</span>';
@@ -2055,8 +2084,9 @@ async function sheetRows(wb,preferred,handler,opts={}){let name=preferred.find(n
   if(!zipFile)throw Error('No se pudo abrir la hoja '+name+' ('+filepath+').');
   const xml=await zipFile.async('string');let count=eachRow(xml,wb.strings,handler,opts);return {name,count:Math.max(0,count-1)};
 }
-// Libro de respaldo: DIA | SAP | Producto | Promedio. No necesita Motor 02 para subirse.
-// No se suman filas repetidas: el promedio es una tasa, no un conteo.
+// Excel alterno anterior: DIA | SAP | Producto | Promedio (en PZA/día).
+// Nuevo formato dinámico: SAP | Producto | Unidad base | Uso diario.
+// No se suman filas repetidas: el consumo es una tasa, no un conteo.
 async function uploadSupplement(file){
   if(!/\.xlsx?m?$/i.test(file.name)||/\.xls$/i.test(file.name))throw Error('Selecciona un Excel .xlsx o .xlsm para el consumo promedio alterno.');
   const wb=await openWorkbook(file),temp=new Map(),conflicted=new Set();
@@ -2064,22 +2094,25 @@ async function uploadSupplement(file){
   for(const name of wb.sheets.keys()){
     let headerFound=false;
     await sheetRows(wb,[name],r=>{
-      if(!headerFound){const keys=Object.keys(r).map(Core.norm);headerFound=keys.includes('SAP')&&keys.includes('PROMEDIO');if(!headerFound)return;}
+      if(!headerFound){const keys=Object.keys(r).map(Core.norm);headerFound=keys.includes('SAP')&&(keys.includes('PROMEDIO')||keys.includes('USO DIARIO')||keys.includes('USO DIARIO PIEZAS'));if(!headerFound)return;}
       const keyed=Object.fromEntries(Object.entries(r).map(([k,v])=>[Core.norm(k),v]));
       const raw=keyed.SAP;const sap=String(raw??'').trim().replace(/\.0+$/,'');
       if(!sap){emptySap++;return;}
       if(!/^\d{5,8}$/.test(sap)){invalid++;return;}
       total++;
-      const rawMean=keyed.PROMEDIO;
+      const rawMean=keyed["USO DIARIO"]??keyed["USO DIARIO PIEZAS"]??keyed.PROMEDIO;
       if(rawMean===null||rawMean===undefined||String(rawMean).trim()===''){zeros++;return;}
       let mean=typeof rawMean==='number'?rawMean:Number(String(rawMean).trim().replace(',','.'));
       if(!Number.isFinite(mean)||mean<0){invalid++;return;}
       if(mean===0){zeros++;return;}
       if(conflicted.has(sap))return;
-      const row={sap,promedio:Math.round(mean*1e8)/1e8,producto:String(keyed.PRODUCTO||'').trim()};
+      const rawUnit=String(keyed['UNIDAD BASE']||keyed.UNIDAD||'PZA').trim().toUpperCase();
+      const baseUnit=rawUnit==='ST'?'PZA':rawUnit;
+      if(!['PZA','UND','KG','L'].includes(baseUnit)){invalid++;return;}
+      const row={sap,promedio:Math.round(mean*1e8)/1e8,producto:String(keyed.PRODUCTO||'').trim(),unidad:baseUnit};
       const prev=temp.get(sap);
       if(prev){duplicates++;
-        if(Math.abs(prev.promedio-row.promedio)>1e-8){temp.delete(sap);conflicted.add(sap);}
+        if(Math.abs(prev.promedio-row.promedio)>1e-8||prev.unidad!==row.unidad){temp.delete(sap);conflicted.add(sap);}
         return;
       }
       temp.set(sap,row);
@@ -2087,8 +2120,8 @@ async function uploadSupplement(file){
     // El archivo de referencia tiene una sola hoja; se selecciona la primera con columnas correctas.
     if(headerFound)break;
   }
-  if(!total)throw Error('No se localizaron columnas SAP y Promedio con registros válidos. No se modificaron tus datos.');
-  if(!temp.size)throw Error('El archivo no tiene promedios positivos por SAP. No se modificaron tus datos.');
+  if(!total)throw Error('No se localizaron columnas SAP y Uso diario (o Promedio) con registros válidos. No se modificaron tus datos.');
+  if(!temp.size)throw Error('El Excel tiene los artículos, pero todavía no hay consumos diarios positivos. Llena la columna Uso diario y vuelve a cargarlo.');
   state.data.supplementaryUsage={file:file.name,bySap:Object.fromEntries(temp),info:{total,emptySap,zeros,duplicates,invalid,conflicts:[...conflicted]}};
   scheduleSave();render();
   const matched=state.data.inventory.filter(item=>temp.has(String(item.sap))).length;
@@ -2312,6 +2345,26 @@ async function createXlsx(sheets){const zip=new JSZip(),ns='http://schemas.openx
   zip.file('xl/styles.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Aptos"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Aptos"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF006241"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="1" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs></styleSheet>`);
   return zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:5}});
 }
+// Formato privado en tiempo de ejecución: nunca depende de un Excel vacío en GitHub.
+// El campo Uso diario permanece sin completar para que lo capture el gerente.
+async function downloadSupplementTemplate(){
+  if(!haveData()){toast('Primero carga el archivo de Inventario / Stock inicial.');return;}
+  const items=[...state.data.inventory].sort((a,b)=>String(a.sap).localeCompare(String(b.sap)));
+  const matrix=[['SAP','Producto','Unidad base','Uso diario']];
+  for(const item of items){
+    const base=String(item.unit||'PZA').toUpperCase();
+    matrix.push([String(item.sap),String(item.name||''),['PZA','UND','KG','L'].includes(base)?base:'PZA','']);
+  }
+  const buttons=[$('templateDownloadHelp'),$('templateDownloadWorkspace')].filter(Boolean);
+  buttons.forEach(b=>b.disabled=true);
+  try{
+    const blob=await createXlsx([{name:'Usos alternos',rows:matrix}]);
+    const name=`Usos_Alternos_${state.data.storeId||'Tienda'}_${state.data.inventoryDate||Core.orderDay(state.settings)}.xlsx`;
+    downloadBlob(blob,name);
+    toast(`Formato generado con ${items.length} SAP. Completa Uso diario (en la Unidad base indicada) y vuelve a cargar el Excel.`);
+  }catch(e){console.error(e);toast('No se pudo crear el Excel: '+e.message);}
+  finally{buttons.forEach(b=>b.disabled=!haveData());}
+}
 async function exportXlsx(){if(!haveData()){toast('Primero carga el inventario.');return;}
   $('exportBtn').disabled=true;try{
     const rows=selectedRows(allResults()),date=Core.orderDay(state.settings),chosen=state.settings.supplierFilter||'all';
@@ -2445,7 +2498,7 @@ function setupWorkspace(){
  const sourceFoot=$('filesSection').querySelector('.source-foot');
  const altRow=document.createElement('div');altRow.className='workspace-supplement';
  const hint=$('supplementHint'),upload=$('supplementBtn'),file=$('supplementInput');
- altRow.append(upload,file);sourceFoot.before(altRow);altRow.after(hint);
+ altRow.append(upload,file);const templateBtn=document.createElement('button');templateBtn.type='button';templateBtn.id='templateDownloadWorkspace';templateBtn.className='btn ghost';templateBtn.textContent='↓ Descargar formato con mis SAP';templateBtn.disabled=!haveData();altRow.append(templateBtn);sourceFoot.before(altRow);altRow.after(hint);
  $('workspaceOpen').addEventListener('click',()=>openWorkspace(activeWorkTab));
  $('workspaceGlanceOpen').addEventListener('click',()=>openWorkspace(activeWorkTab));
  $('workspaceClose').addEventListener('click',()=>$('workspaceDialog').close());
@@ -2485,6 +2538,8 @@ function init(){setupWorkspace();restore();render();$('transitManualDate').value
     state.settings.costPeriodFrom=start;state.settings.costPeriodTo=end;scheduleSave();render();
   });
   $('supplementBtn').addEventListener('click',()=>{$('supplementInput').click();});
+  $('templateDownloadWorkspace').addEventListener('click',downloadSupplementTemplate);
+  $('templateDownloadHelp').addEventListener('click',downloadSupplementTemplate);
   $('supplementInput').addEventListener('change',async e=>{
     const f=e.target.files?.[0];if(!f)return;
     $('supplementBtn').disabled=true;$('supplementBtn').textContent='Procesando Excel…';
@@ -2692,40 +2747,113 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  function guideDocument(){
   const clone=$('helpExportable').cloneNode(true);
   clone.querySelectorAll('input').forEach(x=>{const span=document.createElement('span');span.textContent=x.value||'(Configurar en la página)';x.replaceWith(span)});
-  clone.querySelectorAll('[data-resource]').forEach(x=>x.remove());
-  const template=clone.querySelector('a[href$=".xlsx"]');if(template){template.removeAttribute('href');template.removeAttribute('download');}
-  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guía · Pedidos WOE v15</title><style>body{font:15px/1.65 system-ui;margin:0 auto;max-width:820px;padding:34px 22px;color:#173b2b;background:#f7faf7}h1{font-size:26px;color:#006241}h3{color:#006241;margin-top:30px}section{padding:15px 20px;border:1px solid #d5e7da;border-radius:12px;margin:13px 0;background:white}p{margin:8px 0}a{color:#006241}@media print{body{padding:0;background:white}section{break-inside:avoid}}</style></head><body><h1>Guía de uso · Pedidos WOE</h1><p>Versión 15.0.0 · Administración local de inventario y pedidos.</p>${clone.innerHTML}</body></html>`;
+  clone.querySelectorAll('[data-resource], [data-template-download]').forEach(x=>x.remove());
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guía · Pedidos WOE v15</title><style>body{font:15px/1.65 system-ui;margin:0 auto;max-width:820px;padding:34px 22px;color:#173b2b;background:#f7faf7}h1{font-size:26px;color:#006241}h3{color:#006241;margin-top:30px}section{padding:15px 20px;border:1px solid #d5e7da;border-radius:12px;margin:13px 0;background:white}p{margin:8px 0}a{color:#006241}@media print{body{padding:0;background:white}section{break-inside:avoid}}</style></head><body><h1>Guía de uso · Pedidos WOE</h1><p>Versión 15.3.0 · Administración local de inventario y pedidos.</p>${clone.innerHTML}</body></html>`;
  }
- function downloadGuide(){const file=new Blob([guideDocument()],{type:'text/html;charset=utf-8'}),href=URL.createObjectURL(file),a=document.createElement('a');a.href=href;a.download='Guia_de_uso_Pedidos_WOE_v15.html';a.click();setTimeout(()=>URL.revokeObjectURL(href),3000)}
+ function downloadGuide(){const file=new Blob([guideDocument()],{type:'text/html;charset=utf-8'}),href=URL.createObjectURL(file),a=document.createElement('a');a.href=href;a.download='Guia_de_uso_Pedidos_WOE_v15_2.html';a.click();setTimeout(()=>URL.revokeObjectURL(href),3000)}
  $('guideDownload').addEventListener('click',downloadGuide);
  $('guidePrint').addEventListener('click',()=>{const printed=guideDocument().replace('</body>','<script>window.addEventListener("load",()=>setTimeout(()=>window.print(),400));<\/script></body>');const blob=new Blob([printed],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),w=window.open(url,'_blank');if(!w)status('Activa ventanas emergentes para imprimir la guía. También puedes descargarla en HTML.');setTimeout(()=>URL.revokeObjectURL(url),60000)});
- // La secuencia se reconoce solo cuando el usuario no está escribiendo datos operativos.
+ // Los efectos nunca capturan números mientras se edita un formulario o una celda.
  const layer=document.createElement('div');layer.className='woe-easter';layer.hidden=true;layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
- let buffer='',lastKey=0,cleanup=null;
- function hide(){layer.hidden=true;layer.replaceChildren();clearTimeout(cleanup)}
- function tone(ctx,frequency,when,duration,volume=0.07,end=null,type='sine'){
-  const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=type;osc.frequency.setValueAtTime(frequency,when);if(end)osc.frequency.exponentialRampToValueAtTime(end,when+duration);gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.018);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start(when);osc.stop(when+duration+.02);
+ let buffer='',lastKey=0,cleanup=null,activeAudio=null,closeAudioTimer=null;
+ function hide(){layer.hidden=true;layer.replaceChildren();clearTimeout(cleanup);cleanup=null}
+ function stopPreviousAudio(){
+  if(closeAudioTimer){clearTimeout(closeAudioTimer);closeAudioTimer=null}
+  if(activeAudio){const previous=activeAudio;activeAudio=null;try{previous.close().catch(()=>{})}catch(_){}}
  }
- function withAudio(play){try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;const ctx=new Audio();if(ctx.state==='suspended')ctx.resume();play(ctx);setTimeout(()=>ctx.close().catch(()=>{}),5500)}catch(_){}}
+ function tone(ctx,frequency,when,duration,volume=.055,end=null,type='sine'){
+  const osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.type=type;osc.frequency.setValueAtTime(Math.max(1,frequency),when);
+  if(end)osc.frequency.exponentialRampToValueAtTime(Math.max(1,end),when+duration);
+  gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.012);
+  gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+  osc.connect(gain);gain.connect(ctx.destination);osc.start(when);osc.stop(when+duration+.02);
+ }
+ function withAudio(play,duration=7200){
+  try{
+   stopPreviousAudio();const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+   const ctx=new Audio();activeAudio=ctx;
+   const run=()=>{try{if(activeAudio===ctx)play(ctx)}catch(_){}};
+   if(ctx.state==='suspended')ctx.resume().then(run).catch(()=>{});else run();
+   closeAudioTimer=setTimeout(()=>{if(activeAudio===ctx)stopPreviousAudio()},duration);
+  }catch(_){}
+ }
+ const astronautSvg=`<svg class="woe-astronaut" viewBox="0 0 175 185" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="astrSuit" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff"/><stop offset=".65" stop-color="#dce7ef"/><stop offset="1" stop-color="#a5b9c7"/></linearGradient><linearGradient id="astrVisor" x1="0" x2="1"><stop stop-color="#efe8a6"/><stop offset=".65" stop-color="#b68d41"/><stop offset="1" stop-color="#5b493b"/></linearGradient></defs>
+  <path d="M54 83 Q37 92 30 114 L14 125 Q8 133 23 139 L43 132 L70 107" fill="url(#astrSuit)" stroke="#668293" stroke-width="5"/><path d="M112 84 Q134 93 139 115 L152 127 Q166 136 150 142 L125 131 L108 110" fill="url(#astrSuit)" stroke="#668293" stroke-width="5"/>
+  <path d="M66 126 L55 156 L45 167 L64 180 L83 160 L88 139" fill="url(#astrSuit)" stroke="#6a8393" stroke-width="5"/><path d="M97 128 L104 157 L118 166 L101 181 L81 164 L83 138" fill="url(#astrSuit)" stroke="#6a8393" stroke-width="5"/>
+  <rect x="53" y="73" width="70" height="67" rx="21" fill="#8dabbc" stroke="#4d6977" stroke-width="7"/><path d="M72 71 Q51 73 52 103 L57 139 Q89 152 116 137 L123 102 Q124 75 105 70" fill="url(#astrSuit)" stroke="#70899b" stroke-width="4"/>
+  <rect x="66" y="94" width="48" height="31" rx="7" fill="#cbdce5" stroke="#697f8e" stroke-width="3"/><rect x="72" y="100" width="36" height="14" rx="3" fill="#243b54"/><circle cx="81" cy="107" r="3" fill="#48e0a7"/><circle cx="92" cy="107" r="3" fill="#f6bd55"/><circle cx="103" cy="107" r="3" fill="#ff7b82"/>
+  <circle cx="88" cy="53" r="46" fill="url(#astrSuit)" stroke="#4f6d7e" stroke-width="7"/><ellipse cx="89" cy="55" rx="33" ry="31" fill="url(#astrVisor)" stroke="#dcecf5" stroke-width="6"/><path d="M65 49 Q75 25 96 29" fill="none" stroke="#fff8d2" stroke-width="7" stroke-linecap="round" opacity=".83"/><path d="M61 77 Q90 90 117 76" fill="none" stroke="#879dae" stroke-width="4"/>
+  <path d="M40 120 L27 114 Q16 116 18 130 L30 144 L47 135Z" fill="url(#astrSuit)" stroke="#71899d" stroke-width="4"/><path d="M137 121 L150 117 Q162 119 159 134 L149 146 L135 137Z" fill="url(#astrSuit)" stroke="#71899d" stroke-width="4"/>
+  <path d="M48 167 L40 179 L67 184 L70 173 M112 167 L122 177 L104 185 L97 174" fill="#54728f" stroke="#39556c" stroke-width="3"/>
+  <rect x="78" y="133" width="22" height="9" rx="3" fill="#d68d4c"/><path d="M124 95 Q144 100 149 91" fill="none" stroke="#6ac5db" stroke-width="4"/>
+ </svg>`;
  function rocket(){
   hide();layer.hidden=false;
-  layer.innerHTML='<div class="rocket-stars"></div><div class="rocket-trail"></div><div class="easter-rocket"><svg viewBox="0 0 430 220" role="img" aria-label="Cohete detallado cruzando el cielo" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="rbody" x1="0" x2="1"><stop stop-color="#f7fdff"/><stop offset=".54" stop-color="#b8cbd5"/><stop offset="1" stop-color="#ecfbff"/></linearGradient><linearGradient id="rflame" x1="0" x2="1"><stop stop-color="#ffef78"/><stop offset=".45" stop-color="#ff9a22"/><stop offset="1" stop-color="#e73d3d"/></linearGradient></defs><g class="rocket-exhaust"><path d="M23 111 C-28 82 -20 134 23 111 M51 94 C-42 72 -12 152 51 130" fill="url(#rflame)" opacity=".85"/><path d="M49 111 C-12 104 2 123 49 119" fill="#fff2a0"/></g><path d="M110 65 L52 29 L67 98 L112 111Z" fill="#e14c4c" stroke="#7b292f" stroke-width="3"/><path d="M110 158 L58 192 L70 125 L117 116Z" fill="#e14c4c" stroke="#7b292f" stroke-width="3"/><path d="M68 91 L49 105 L49 127 L69 142 L117 142 L117 91Z" fill="#536876" stroke="#21363d" stroke-width="5"/><path d="M109 66 Q226 55 336 111 Q226 165 109 156 Q78 113 109 66Z" fill="url(#rbody)" stroke="#506a77" stroke-width="4"/><path d="M334 111 Q367 96 394 111 Q364 133 334 111Z" fill="#e95557" stroke="#913034" stroke-width="4"/><path d="M149 75 C177 75 190 91 190 111 C190 131 177 145 149 145 C119 145 111 126 111 111 C111 91 120 75 149 75Z" fill="#e2f3fa" stroke="#547989" stroke-width="5"/><circle cx="150" cy="111" r="20" fill="#2c849e" stroke="#c9f9fa" stroke-width="5"/><path d="M169 94 Q160 82 143 88" fill="none" stroke="#faffff" stroke-width="5" stroke-linecap="round"/><path d="M240 88 L270 105 L240 122" fill="none" stroke="#f5a95d" stroke-width="6"/><circle cx="223" cy="111" r="5" fill="#7198a7"/><path d="M107 66 Q228 55 336 111" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="4"/></svg></div>';
-  withAudio(ctx=>{let t=ctx.currentTime+.02;tone(ctx,72,t,2.65,.04,245,'sawtooth');tone(ctx,130,t+.2,2.9,.035,470,'triangle');tone(ctx,440,t+2.7,.7,.024,800,'sine')});
-  cleanup=setTimeout(hide,4650);
+  layer.innerHTML='<div class="rocket-stars"></div><div class="rocket-trail"></div><div class="easter-rocket"><svg class="woe-astronaut-tether" viewBox="0 0 150 80" aria-hidden="true"><path d="M3 46 C50 -9 87 108 145 22"/></svg>'+astronautSvg+'<svg class="rocket-body" viewBox="0 0 430 220" role="img" aria-label="Cohete con astronauta flotando" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="rbody" x1="0" x2="1"><stop stop-color="#f7fdff"/><stop offset=".54" stop-color="#b8cbd5"/><stop offset="1" stop-color="#ecfbff"/></linearGradient><linearGradient id="rflame" x1="0" x2="1"><stop stop-color="#ffef78"/><stop offset=".45" stop-color="#ff9a22"/><stop offset="1" stop-color="#e73d3d"/></linearGradient></defs><g class="rocket-exhaust"><path d="M23 111 C-28 82 -20 134 23 111 M51 94 C-42 72 -12 152 51 130" fill="url(#rflame)" opacity=".85"/><path d="M49 111 C-12 104 2 123 49 119" fill="#fff2a0"/></g><path d="M110 65 L52 29 L67 98 L112 111Z" fill="#e14c4c" stroke="#7b292f" stroke-width="3"/><path d="M110 158 L58 192 L70 125 L117 116Z" fill="#e14c4c" stroke="#7b292f" stroke-width="3"/><path d="M68 91 L49 105 L49 127 L69 142 L117 142 L117 91Z" fill="#536876" stroke="#21363d" stroke-width="5"/><path d="M109 66 Q226 55 336 111 Q226 165 109 156 Q78 113 109 66Z" fill="url(#rbody)" stroke="#506a77" stroke-width="4"/><path d="M334 111 Q367 96 394 111 Q364 133 334 111Z" fill="#e95557" stroke="#913034" stroke-width="4"/><path d="M149 75 C177 75 190 91 190 111 C190 131 177 145 149 145 C119 145 111 126 111 111 C111 91 120 75 149 75Z" fill="#e2f3fa" stroke="#547989" stroke-width="5"/><circle cx="150" cy="111" r="20" fill="#2c849e" stroke="#c9f9fa" stroke-width="5"/><path d="M169 94 Q160 82 143 88" fill="none" stroke="#faffff" stroke-width="5" stroke-linecap="round"/><path d="M240 88 L270 105 L240 122" fill="none" stroke="#f5a95d" stroke-width="6"/><circle cx="223" cy="111" r="5" fill="#7198a7"/><path d="M107 66 Q228 55 336 111" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="4"/></svg></div>';
+  withAudio(ctx=>{const t=ctx.currentTime+.03;tone(ctx,72,t,2.75,.04,245,'sawtooth');tone(ctx,130,t+.2,2.9,.03,470,'triangle');tone(ctx,440,t+2.8,.8,.023,800,'sine')},5800);
+  cleanup=setTimeout(hide,5500);
  }
  function princess(){
   hide();layer.hidden=false;
   const stars=Array.from({length:38},(_,i)=>`<span class="twinkle" style="--x:${(i*47+17)%97}%;--y:${(i*31+11)%93}%;--sz:${9+(i%5)*6}px;--duration:${.6+(i%4)*.3}s">✦</span>`).join('');
   layer.innerHTML='<div class="woe-princess">'+stars+'<div class="woe-princess-word">Princesita</div></div>';
-  withAudio(ctx=>{let t=ctx.currentTime+.05;[784,1046,1174,1568,1318,1760,2093].forEach((f,i)=>tone(ctx,f,t+i*.28,.65,.027,null,'sine'))});
-  try{if('speechSynthesis' in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('Princesita');u.lang='es-MX';u.rate=.83;u.pitch=1.3;u.volume=.95;const voices=window.speechSynthesis.getVoices();const es=voices.find(v=>v.lang.toLowerCase().startsWith('es')&&/female|maria|monica|paulina|sabina|helena/i.test(v.name))||voices.find(v=>v.lang.toLowerCase().startsWith('es'));if(es)u.voice=es;window.speechSynthesis.speak(u)}}catch(_){/* algunos navegadores no tienen voces instaladas */}
+  withAudio(ctx=>{const t=ctx.currentTime+.05;[784,1046,1174,1568,1318,1760,2093].forEach((f,i)=>tone(ctx,f,t+i*.28,.65,.027,null,'sine'))},4800);
+  try{if('speechSynthesis' in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('Princesita');u.lang='es-MX';u.rate=.83;u.pitch=1.3;u.volume=.95;const voices=window.speechSynthesis.getVoices();const es=voices.find(v=>v.lang.toLowerCase().startsWith('es')&&/female|maria|monica|paulina|sabina|helena/i.test(v.name))||voices.find(v=>v.lang.toLowerCase().startsWith('es'));if(es)u.voice=es;window.speechSynthesis.speak(u)}}catch(_){}
   cleanup=setTimeout(hide,4200);
  }
+ function midiHz(note){return 440*Math.pow(2,(note-69)/12)}
+ function piano8Note(ctx,midi,when,length,volume){
+  // Motivo de piano ORIGINAL, sintetizado en 8 bits, sin muestras externas.
+  const gain=ctx.createGain();gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.009);gain.gain.exponentialRampToValueAtTime(volume*.2,when+Math.min(.11,length*.55));gain.gain.exponentialRampToValueAtTime(.0001,when+length);
+  const filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.setValueAtTime(2200,when);filter.frequency.exponentialRampToValueAtTime(780,when+length);
+  const o1=ctx.createOscillator(),o2=ctx.createOscillator();o1.type='triangle';o2.type='square';o1.frequency.value=midiHz(midi);o2.frequency.value=midiHz(midi)*2;
+  const sub=ctx.createGain();sub.gain.value=.13;o1.connect(filter);o2.connect(sub);sub.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
+  o1.start(when);o2.start(when);o1.stop(when+length+.015);o2.stop(when+length+.015);
+ }
+ function piano(){
+  hide();layer.hidden=false;
+  layer.innerHTML='<div class="woe-piano-scene"><div class="woe-piano-head">8-BIT PIANO</div><div class="woe-piano-sub">SECUENCIA ORIGINAL · RETRO</div><div class="woe-piano-keys">'+Array.from({length:15},(_,i)=>`<span class="woe-key" style="--k:${i}"></span>`).join('')+'</div><div class="woe-piano-bars">'+Array.from({length:22},(_,i)=>`<i style="--i:${i}"></i>`).join('')+'</div></div>';
+  withAudio(ctx=>{
+   const t=ctx.currentTime+.09,beat=.273;
+   // Frase original de piano sincopado menor (no reproduce una canción comercial).
+   const melody=[72,75,79,75,70,75,79,82,79,75,72,70,67,70,75,72, 72,75,79,82];
+   melody.forEach((m,i)=>piano8Note(ctx,m,t+i*beat*.8,beat*.7,.048));
+   [48,44,46,43,48].forEach((m,i)=>piano8Note(ctx,m,t+i*beat*3.2,.55,.07));
+   for(let i=0;i<16;i+=2)tone(ctx,i%4?135:115,t+i*beat*.8,.07,.009,null,'square');
+  },6800);
+  cleanup=setTimeout(hide,5500);
+ }
+ function conchAudio(ctx){
+  const t=ctx.currentTime+.05;
+  const end=5.3;
+  const master=ctx.createGain(),low=ctx.createBiquadFilter();low.type='lowpass';low.frequency.value=830;
+  master.gain.setValueAtTime(.0001,t);master.gain.exponentialRampToValueAtTime(.073,t+.48);
+  master.gain.setValueAtTime(.073,t+1.2);master.gain.linearRampToValueAtTime(.052,t+2.0);
+  master.gain.linearRampToValueAtTime(.085,t+2.7);master.gain.setValueAtTime(.075,t+3.8);master.gain.exponentialRampToValueAtTime(.0001,t+end);
+  low.connect(master);master.connect(ctx.destination);
+  const lfo=ctx.createOscillator(),lfoDepth=ctx.createGain();lfo.type='sine';lfo.frequency.value=5.1;lfoDepth.gain.value=5.5;lfo.connect(lfoDepth);lfo.start(t);lfo.stop(t+end+.05);
+  [1,2,2.95,3.9].forEach((multiple,i)=>{const osc=ctx.createOscillator(),g=ctx.createGain();osc.type=i===0?'sawtooth':'sine';osc.frequency.setValueAtTime(103*multiple,t);osc.frequency.exponentialRampToValueAtTime(127*multiple,t+1.15);osc.frequency.linearRampToValueAtTime(99*multiple,t+end);lfoDepth.connect(osc.frequency);g.gain.value=[.52,.22,.13,.07][i];osc.connect(g);g.connect(low);osc.start(t);osc.stop(t+end)});
+  // Suave soplido filtrado para dar textura de caracola, no es una grabación real.
+  const length=Math.ceil(ctx.sampleRate*end),noise=ctx.createBuffer(1,length,ctx.sampleRate),data=noise.getChannelData(0);
+  for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*.3;
+  const source=ctx.createBufferSource(),noiseFilter=ctx.createBiquadFilter(),ng=ctx.createGain();source.buffer=noise;noiseFilter.type='bandpass';noiseFilter.frequency.value=340;noiseFilter.Q.value=.5;ng.gain.value=.18;source.connect(noiseFilter);noiseFilter.connect(ng);ng.connect(low);source.start(t);source.stop(t+end);
+ }
+ function smi(){
+  hide();layer.hidden=false;
+  layer.innerHTML='<div class="woe-smi-scene"><div class="woe-smi-ring"></div><svg viewBox="0 0 190 150" aria-hidden="true"><path d="M58 92C22 82 17 44 51 27c39-20 93 6 97 51 5 45-51 64-86 43C22 96 39 47 73 47c30 0 54 35 27 54C73 120 53 82 78 72c10-4 24 2 22 13"/><path d="M55 94L30 121 18 131 M142 61Q165 45 175 32 M119 118Q147 140 170 141"/><circle cx="83" cy="81" r="7"/></svg><div class="woe-smi-title">SMI</div><div class="woe-smi-rule"></div><div class="woe-smi-caption">Alim Gutiérrez</div></div>';
+  withAudio(conchAudio,6500);
+  cleanup=setTimeout(hide,6500);
+ }
  document.addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing||!/^\d$/.test(e.key))return;
-  if(e.target.closest('input,textarea,select,[contenteditable="true"]'))return;
-  const now=Date.now();if(now-lastKey>2400)buffer='';lastKey=now;buffer=(buffer+e.key).slice(-10);
-  if(buffer==='5545415471'){buffer='';rocket()}else if(buffer.endsWith('26100901')){buffer='';princess()}
+  if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.isComposing||!/^[0-9]$/.test(e.key))return;
+  if(e.target instanceof Element && e.target.closest('input,textarea,select,[contenteditable="true"],[role="textbox"]'))return;
+  const now=Date.now();if(now-lastKey>3500)buffer='';lastKey=now;buffer=(buffer+e.key).slice(-11);
+  if(buffer.endsWith('55454154471')){buffer='';rocket()}
+  else if(buffer.endsWith('26100901')){buffer='';princess()}
+  else if(buffer.endsWith('393909')){buffer='';smi()}
+  else if(buffer.endsWith('666')){buffer='';piano()}
  });
 })();
 </script>
