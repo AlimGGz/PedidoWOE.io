@@ -1,4 +1,4 @@
-# Pedidos WOE · v15.7.0 — Compatible con todas las tiendas y almacenes
+# Pedidos WOE · v15.8.0 — Compatible con todas las tiendas y almacenes
 
 Aplicación estática para **GitHub Pages**, sin servidor. El navegador procesa localmente los archivos; no envía pedidos al sistema WOE oficial.
 
@@ -20,13 +20,13 @@ El sistema selecciona su almacén físico y calcula los promedios por SAP en el 
 
 ## Uso de la aplicación
 
-Carga inventario PDF/XLS/XLSX/XLSM/CSV, Motor 01 para transacciones y Motor 02 para consumo o Análisis Coste Producto como fuente alternativa. Configura días de operación, entregas, seguridad, ajustes y filtros. Los recibidos, tránsitos, traspasos y mermas son opcionales; se aplican según sus fechas. Las columnas del pedido muestran unidades para revisar conversiones y múltiplos antes de enviarlo oficialmente.
+Carga inventario PDF/XLS/XLSX/XLSM/CSV; después usa el Motor 01 (transacciones o captura manual) y elige explícitamente la fuente de uso diario: Motor 02, Análisis Coste Producto o Usos promedio manuales (Excel por SAP). Configura días de operación, entregas, seguridad, ajustes y filtros. Los recibidos, tránsitos, traspasos y mermas son opcionales; se aplican según sus fechas. Las columnas del pedido muestran unidades para revisar conversiones y múltiplos antes de enviarlo oficialmente.
 
-La plantilla de usos alternos se genera desde **Ayuda → Generar Excel con mis SAP** cuando hay inventario cargado. No es necesario publicar ninguna plantilla con inventario real en un repositorio público.
+El formato de **Usos promedio manuales** se genera desde **Espacio de trabajo → Fuentes de consumo → Descargar formato de usos promedio manuales con mis SAP**, una vez cargado el inventario. Contiene SAP, producto y unidad base; la columna Uso diario queda vacía para capturarse. En la misma sección se sube el Excel lleno con **Cargar usos promedio manuales**. Si seleccionas esa fuente sin archivo, se muestra una advertencia y no se utiliza silenciosamente el Motor 02. No publiques el Excel con inventario o usos privados en repositorios públicos.
 
 ## Publicación
 
-Publica `index.html` en la raíz de GitHub Pages. `JSZip-LICENSE.md` contiene la licencia del lector de Excel integrado. `Guia_Pedidos_WOE_v15_7.html` es una guía legible independiente. Los motores pueden permanecer publicados con las rutas configuradas desde Ayuda; nunca publiques inventarios reales ni datos sensibles en un repositorio público.
+Publica `index.html` en la raíz de GitHub Pages. `JSZip-LICENSE.md` contiene la licencia del lector de Excel integrado. `Guia_Pedidos_WOE_v15_8.html` es una guía legible independiente. Los motores pueden permanecer publicados con las rutas configuradas desde Ayuda; nunca publiques inventarios reales ni datos sensibles en un repositorio público.
 
 Si reemplazas la versión anterior, presiona Ctrl + F5 después de que GitHub Pages publique el cambio. Realiza un pedido de prueba antes de utilizar recomendaciones operativas.
 
@@ -61,10 +61,40 @@ El libro exportado incluye una hoja «Resumen Todos» con consumo promedio ajust
 
 ### Limpieza independiente y mensajes visibles
 
-Cada apartado **Inventario inicial**, **En tránsito** y **Ya recibidos** tiene un botón propio para eliminar únicamente sus datos, previa confirmación. Las notificaciones se presentan dentro de **Espacio de trabajo** cuando el menú está abierto para evitar el desenfoque causado por el fondo de la ventana.
+Cada apartado tiene controles de eliminación propios en la esquina inferior derecha, de color rojo y previa confirmación. La sección **Limpiar datos** conserva únicamente **Borrar absolutamente todo**. Las notificaciones se presentan dentro de **Espacio de trabajo** cuando el menú está abierto para evitar el desenfoque causado por el fondo de la ventana.
 
 ### Exportar usos ideales
 
 La parte superior de la página incluye **Usos diarios Excel** y **Usos diarios PDF**. El reporte tiene exclusivamente cuatro columnas: **SAP, Nombre Artículo, Uso Diario, Unidad de medida**. Si se selecciona **Análisis Coste Producto**, la fuente es el ideal de ese reporte dentro del periodo seleccionado (no el mayor real/ideal). Con Motores se utiliza el uso ideal que produce Motor 02, sin aplicar la variación global ni el patrón de transacciones al reporte de ideal puro. Los artículos sin dato verificable quedan en blanco. Para exportaciones útiles, carga antes la fuente de consumo correspondiente.
 
 Ninguna orden de proveedor ni inventario operativo debe publicarse en GitHub. La importación y la generación de archivos permanecen locales al navegador.
+
+
+## Corrección v15.7.1: Recibidos posteriores al conteo, por SAP
+
+Una recepción que se realizó **antes** del conteo o **en la misma fecha** no se suma otra vez al inventario inicial. Solo se suma si su fecha de entrada es **posterior a la fecha del último conteo del mismo SAP** y **no excede la fecha actual** configurada.
+
+- Stock del SAP contado el **10/12/2026**, recepción el **08/12/2026**: se conserva como historial, sin sumarla.
+- Stock contado el **10/12/2026**, recepción el **10/12/2026**: se excluye por precaución, porque sin hora no sabemos si llegó antes o después del conteo.
+- Stock contado el **10/12/2026**, recepción el **11/12/2026**: se suma al inventario cuando la fecha actual es 11/12 o posterior.
+- Si el SAP procede de un **conteo diario posterior**, prevalece la fecha específica de ese artículo, no la fecha general del inventario.
+
+La sección **Espacio de trabajo → Artículos ya recibidos** distingue los movimientos *Sumado al stock*, *Ya incluido en el conteo* y *Recepción posterior a fecha actual*. La hoja **Recibidos** del Excel exportado incluye **Fecha del conteo para este SAP**, **Se suma a stock** y **Motivo**, usando la misma regla que el cálculo. Al cambiar la fecha de stock de un artículo, se vuelve a calcular su pedido y se invalida la revisión visual anterior.
+
+Los registros históricos pueden conservarse para auditoría, pero **no generan un aumento de stock**. La aplicación no debe utilizarse para comprobar horarios de recepción que no están documentados.
+
+### Pruebas de regresión
+
+Probados los seis escenarios de fecha de stock/recepción y el cálculo del stock proyectado, incluida la prueba en interfaz y la exportación XLSX. Las recepciones ya registradas en el navegador se clasifican automáticamente al instalar esta versión; no necesitas borrarlas ni volver a cargarlas.
+
+
+## Actualización v15.8.0 — Fuentes de consumo y limpieza por sección
+
+1. **Inventario y motores:** dentro de su sección, abajo a la derecha están **Borrar motores 01 y 02** y **Borrar información del inventario inicial**. Son dos funciones distintas.
+2. **Fuentes de consumo:** puedes elegir de la lista **Motor 02**, **Análisis Coste Producto** o **Usos promedio manuales**. Si eliges la tercera sin cargar archivo, la aplicación muestra aviso y las instrucciones para generar y subirlo.
+3. Los botones **Cargar usos promedio manuales** y **Descargar formato de usos promedio manuales con mis SAP** aparecen juntos en Fuentes de consumo. La plantilla es dinámica y requiere cargar stock. Al subir el Excel, las cantidades se relacionan por SAP y unidad base.
+4. Los borrados específicos **Borrar usos promedio manuales**, **Borrar Análisis Coste Producto** y **Borrar todos los usos diarios** están al final de Fuentes de consumo. El último es intencionalmente un borrado global de consumo; los primeros dos son selectivos.
+5. **En tránsito**, **Ya recibidos**, **Traspasos** y **Mermas** tienen un único botón rojo de borrado, abajo a la derecha de su sección.
+6. **Limpiar datos** contiene únicamente **Borrar absolutamente todo**, con confirmación. No hay otro botón con la misma acción.
+
+Se conservan los controles de fechas, conversión, proveedor, inventario, movimientos y la exportación XLSX/PDF. La identificación de ubicación y las reglas de no duplicación del stock siguen vigentes.
